@@ -1,0 +1,3111 @@
+@prefix : <http://example.org/pec2/medical-devices#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://example.org/pec2/medical-devices#> .
+
+<http://example.org/pec2/medical-devices> rdf:type owl:Ontology ;
+                                           <http://purl.org/dc/terms/creator> "PEC2 Representation of Knowledge"@en ;
+                                           <http://purl.org/dc/terms/description> "Ontology for MDR/IVDR medical devices, manufacturers, risks, incidents and field safety corrective actions."@en ;
+                                           <http://purl.org/dc/terms/title> "European Medical Devices Ontology"@en .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/pec2/medical-devices#affectsDeviceType
+:affectsDeviceType rdf:type owl:ObjectProperty ;
+                   rdfs:domain :Risk ;
+                   rdfs:range :DeviceType ;
+                   rdfs:comment "Risk affects device type."@en ;
+                   rdfs:label "affects device type"@en .
+
+
+###  http://example.org/pec2/medical-devices#associatedWithRisk
+:associatedWithRisk rdf:type owl:ObjectProperty ;
+                    rdfs:domain :Incident ;
+                    rdfs:range :Risk ;
+                    rdfs:comment "Relates incident to risk."@en ;
+                    rdfs:label "associated with risk"@en .
+
+
+###  http://example.org/pec2/medical-devices#correctsIncident
+:correctsIncident rdf:type owl:ObjectProperty ,
+                           owl:FunctionalProperty ;
+                  rdfs:domain :FieldSafetyCorrectiveAction ;
+                  rdfs:range :Incident ;
+                  rdfs:comment "FSCA corrects incident."@en ;
+                  rdfs:label "corrects incident"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasActionStatus
+:hasActionStatus rdf:type owl:ObjectProperty ;
+                 rdfs:domain :FieldSafetyCorrectiveAction ;
+                 rdfs:range :ActionStatus ;
+                 rdfs:comment "FSCA status."@en ;
+                 rdfs:label "has action status"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasActionType
+:hasActionType rdf:type owl:ObjectProperty ;
+               rdfs:domain :FieldSafetyCorrectiveAction ;
+               rdfs:range :CorrectiveActionType ;
+               rdfs:comment "FSCA action type."@en ;
+               rdfs:label "has action type"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasDeviceType
+:hasDeviceType rdf:type owl:ObjectProperty ;
+               rdfs:domain :MedicalDevice ;
+               rdfs:range :DeviceType ;
+               rdfs:comment "Relates device to device type."@en ;
+               rdfs:label "has device type"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasIncidentType
+:hasIncidentType rdf:type owl:ObjectProperty ;
+                 rdfs:domain :Incident ;
+                 rdfs:range :IncidentType ;
+                 rdfs:comment "Incident type relation."@en ;
+                 rdfs:label "has incident type"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasManufacturer
+:hasManufacturer rdf:type owl:ObjectProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :MedicalDevice ;
+                 rdfs:range :Manufacturer ;
+                 rdfs:comment "Relates device to manufacturer."@en ;
+                 rdfs:label "has manufacturer"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasProbability
+:hasProbability rdf:type owl:ObjectProperty ;
+                rdfs:domain :Risk ;
+                rdfs:range :ProbabilityLevel ;
+                rdfs:comment "Risk probability relation."@en ;
+                rdfs:label "has probability"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasRiskCategory
+:hasRiskCategory rdf:type owl:ObjectProperty ;
+                 rdfs:domain :Risk ;
+                 rdfs:range :RiskCategory ;
+                 rdfs:comment "Risk category relation."@en ;
+                 rdfs:label "has risk category"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasRiskClass
+:hasRiskClass rdf:type owl:ObjectProperty ,
+                       owl:FunctionalProperty ;
+              rdfs:domain :MedicalDevice ;
+              rdfs:range :RiskClass ;
+              rdfs:comment "Relates device to risk class."@en ;
+              rdfs:label "has risk class"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasRiskType
+:hasRiskType rdf:type owl:ObjectProperty ;
+             rdfs:domain :Risk ;
+             rdfs:range :RiskType ;
+             rdfs:comment "Risk type relation."@en ;
+             rdfs:label "has risk type"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasSeverity
+:hasSeverity rdf:type owl:ObjectProperty ;
+             rdfs:domain :Risk ;
+             rdfs:range :SeverityLevel ;
+             rdfs:comment "Risk severity relation."@en ;
+             rdfs:label "has severity"@en .
+
+
+###  http://example.org/pec2/medical-devices#involvesDevice
+:involvesDevice rdf:type owl:ObjectProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain :Incident ;
+                rdfs:range :MedicalDevice ;
+                rdfs:comment "Relates incident to device."@en ;
+                rdfs:label "involves device"@en .
+
+
+###  http://example.org/pec2/medical-devices#locatedIn
+:locatedIn rdf:type owl:ObjectProperty ,
+                    owl:FunctionalProperty ;
+           rdfs:domain :Manufacturer ;
+           rdfs:range :Country ;
+           rdfs:comment "Relates manufacturer to country."@en ;
+           rdfs:label "located in"@en .
+
+
+###  http://example.org/pec2/medical-devices#regulatedUnder
+:regulatedUnder rdf:type owl:ObjectProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain :MedicalDevice ;
+                rdfs:range :RegulatoryFramework ;
+                rdfs:comment "Relates device to regulatory framework."@en ;
+                rdfs:label "regulated under"@en .
+
+
+###  http://example.org/pec2/medical-devices#reportedBy
+:reportedBy rdf:type owl:ObjectProperty ;
+            rdfs:domain :Incident ;
+            rdfs:range :Manufacturer ;
+            rdfs:comment "Incident reporting entity."@en ;
+            rdfs:label "reported by"@en .
+
+
+###  http://example.org/pec2/medical-devices#reportedInCountry
+:reportedInCountry rdf:type owl:ObjectProperty ;
+                   rdfs:domain :Incident ;
+                   rdfs:range :Country ;
+                   rdfs:comment "Incident reporting country."@en ;
+                   rdfs:label "reported in country"@en .
+
+
+###  http://example.org/pec2/medical-devices#supervisedBy
+:supervisedBy rdf:type owl:ObjectProperty ;
+              rdfs:domain :Manufacturer ;
+              rdfs:range :CompetentAuthority ;
+              rdfs:comment "Relates manufacturer to authority."@en ;
+              rdfs:label "supervised by"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/pec2/medical-devices#hasActionDate
+:hasActionDate rdf:type owl:DatatypeProperty ;
+               rdfs:domain :FieldSafetyCorrectiveAction ;
+               rdfs:range xsd:date ;
+               rdfs:comment "Has action date data property."@en ;
+               rdfs:label "has action date"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasAuthorizationNumber
+:hasAuthorizationNumber rdf:type owl:DatatypeProperty ;
+                        rdfs:domain :Manufacturer ;
+                        rdfs:range xsd:string ;
+                        rdfs:comment "Has authorization number data property."@en ;
+                        rdfs:label "has authorization number"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasClosureDate
+:hasClosureDate rdf:type owl:DatatypeProperty ;
+                rdfs:domain :FieldSafetyCorrectiveAction ;
+                rdfs:range xsd:date ;
+                rdfs:comment "Has closure date data property."@en ;
+                rdfs:label "has closure date"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasContactEmail
+:hasContactEmail rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :Manufacturer ;
+                 rdfs:range xsd:string ;
+                 rdfs:comment "Has contact email data property."@en ;
+                 rdfs:label "has contact email"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasCorrectiveActionTaken
+:hasCorrectiveActionTaken rdf:type owl:DatatypeProperty ;
+                          rdfs:domain :Incident ;
+                          rdfs:range xsd:boolean ;
+                          rdfs:comment "Has corrective action taken data property."@en ;
+                          rdfs:label "has corrective action taken"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasCountriesAffected
+:hasCountriesAffected rdf:type owl:DatatypeProperty ;
+                      rdfs:domain :FieldSafetyCorrectiveAction ;
+                      rdfs:range xsd:string ;
+                      rdfs:comment "Has countries affected data property."@en ;
+                      rdfs:label "has countries affected"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasDetectionDate
+:hasDetectionDate rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Incident ;
+                  rdfs:range xsd:date ;
+                  rdfs:comment "Has detection date data property."@en ;
+                  rdfs:label "has detection date"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasDeviceId
+:hasDeviceId rdf:type owl:DatatypeProperty ;
+             rdfs:domain :MedicalDevice ;
+             rdfs:range xsd:string ;
+             rdfs:comment "Has device identifier data property."@en ;
+             rdfs:label "has device identifier"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasDeviceName
+:hasDeviceName rdf:type owl:DatatypeProperty ;
+               rdfs:domain :MedicalDevice ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Has device name data property."@en ;
+               rdfs:label "has device name"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasDevicesAffected
+:hasDevicesAffected rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :FieldSafetyCorrectiveAction ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "Has devices affected data property."@en ;
+                    rdfs:label "has devices affected"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasEudamedFscaRef
+:hasEudamedFscaRef rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :FieldSafetyCorrectiveAction ;
+                   rdfs:range xsd:string ;
+                   rdfs:comment "Has eudamed fsca reference data property."@en ;
+                   rdfs:label "has EUDAMED FSCA reference"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasEudamedIncidentRef
+:hasEudamedIncidentRef rdf:type owl:DatatypeProperty ;
+                       rdfs:domain :Incident ;
+                       rdfs:range xsd:string ;
+                       rdfs:comment "Has eudamed incident reference data property."@en ;
+                       rdfs:label "has EUDAMED incident reference"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasEudamedSrn
+:hasEudamedSrn rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Manufacturer ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Has eudamed srn data property."@en ;
+               rdfs:label "has EUDAMED SRN"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasEventDate
+:hasEventDate rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Incident ;
+              rdfs:range xsd:date ;
+              rdfs:comment "Has event date data property."@en ;
+              rdfs:label "has event date"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasFscaDescription
+:hasFscaDescription rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :FieldSafetyCorrectiveAction ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "Has fsca description data property."@en ;
+                    rdfs:label "has FSCA description"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasFscaId
+:hasFscaId rdf:type owl:DatatypeProperty ;
+           rdfs:domain :FieldSafetyCorrectiveAction ;
+           rdfs:range xsd:string ;
+           rdfs:comment "Has fsca identifier data property."@en ;
+           rdfs:label "has FSCA identifier"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasImdrfCode
+:hasImdrfCode rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Risk ;
+              rdfs:range xsd:string ;
+              rdfs:comment "Has imdrf code data property."@en ;
+              rdfs:label "has IMDRF code"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasIncidentDescription
+:hasIncidentDescription rdf:type owl:DatatypeProperty ;
+                        rdfs:domain :Incident ;
+                        rdfs:range xsd:string ;
+                        rdfs:comment "Has incident description data property."@en ;
+                        rdfs:label "has incident description"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasIncidentId
+:hasIncidentId rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Incident ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Has incident identifier data property."@en ;
+               rdfs:label "has incident identifier"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasIntendedPurpose
+:hasIntendedPurpose rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :MedicalDevice ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "Has intended purpose data property."@en ;
+                    rdfs:label "has intended purpose"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasManufacturerId
+:hasManufacturerId rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :Manufacturer ;
+                   rdfs:range xsd:string ;
+                   rdfs:comment "Has manufacturer identifier data property."@en ;
+                   rdfs:label "has manufacturer identifier"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasManufacturerName
+:hasManufacturerName rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :Manufacturer ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "Has manufacturer name data property."@en ;
+                     rdfs:label "has manufacturer name"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasOutcome
+:hasOutcome rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Incident ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Has outcome data property."@en ;
+            rdfs:label "has outcome"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasPatientAge
+:hasPatientAge rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Incident ;
+               rdfs:range xsd:integer ;
+               rdfs:comment "Has patient age data property."@en ;
+               rdfs:label "has patient age"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasPatientSex
+:hasPatientSex rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Incident ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Has patient sex data property."@en ;
+               rdfs:label "has patient sex"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasReportDate
+:hasReportDate rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Incident ;
+               rdfs:range xsd:date ;
+               rdfs:comment "Has report date data property."@en ;
+               rdfs:label "has report date"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasRiskDescription
+:hasRiskDescription rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :Risk ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "Has risk description data property."@en ;
+                    rdfs:label "has risk description"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasRiskId
+:hasRiskId rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Risk ;
+           rdfs:range xsd:string ;
+           rdfs:comment "Has risk identifier data property."@en ;
+           rdfs:label "has risk identifier"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasRiskName
+:hasRiskName rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Risk ;
+             rdfs:range xsd:string ;
+             rdfs:comment "Has risk name data property."@en ;
+             rdfs:label "has risk name"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasScope
+:hasScope rdf:type owl:DatatypeProperty ;
+          rdfs:domain :FieldSafetyCorrectiveAction ;
+          rdfs:range xsd:string ;
+          rdfs:comment "Has scope data property."@en ;
+          rdfs:label "has scope"@en .
+
+
+###  http://example.org/pec2/medical-devices#hasUdiDi
+:hasUdiDi rdf:type owl:DatatypeProperty ;
+          rdfs:domain :MedicalDevice ;
+          rdfs:range xsd:string ;
+          rdfs:comment "Has udi-di data property."@en ;
+          rdfs:label "has UDI-DI"@en .
+
+
+###  http://example.org/pec2/medical-devices#isActive
+:isActive rdf:type owl:DatatypeProperty ;
+          rdfs:domain :MedicalDevice ;
+          rdfs:range xsd:boolean ;
+          rdfs:comment "Is active data property."@en ;
+          rdfs:label "is active"@en .
+
+
+###  http://example.org/pec2/medical-devices#isImplantable
+:isImplantable rdf:type owl:DatatypeProperty ;
+               rdfs:domain :MedicalDevice ;
+               rdfs:range xsd:boolean ;
+               rdfs:comment "Is implantable data property."@en ;
+               rdfs:label "is implantable"@en .
+
+
+###  http://example.org/pec2/medical-devices#isIvd
+:isIvd rdf:type owl:DatatypeProperty ;
+       rdfs:domain :MedicalDevice ;
+       rdfs:range xsd:boolean ;
+       rdfs:comment "Is ivd data property."@en ;
+       rdfs:label "is IVD"@en .
+
+
+###  http://example.org/pec2/medical-devices#isReusable
+:isReusable rdf:type owl:DatatypeProperty ;
+            rdfs:domain :MedicalDevice ;
+            rdfs:range xsd:boolean ;
+            rdfs:comment "Is reusable data property."@en ;
+            rdfs:label "is reusable"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/pec2/medical-devices#ActionStatus
+:ActionStatus rdf:type owl:Class ;
+              rdfs:comment "Action status."@en ;
+              rdfs:label "Action Status"@en .
+
+
+###  http://example.org/pec2/medical-devices#ActiveDevice
+:ActiveDevice rdf:type owl:Class ;
+              rdfs:subClassOf :MedicalDevice .
+
+
+###  http://example.org/pec2/medical-devices#ActiveImplant
+:ActiveImplant rdf:type owl:Class ;
+               rdfs:subClassOf :ImplantableDevice .
+
+
+###  http://example.org/pec2/medical-devices#ClassA
+:ClassA rdf:type owl:Class ;
+        rdfs:subClassOf :IVDRRiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassB
+:ClassB rdf:type owl:Class ;
+        rdfs:subClassOf :IVDRRiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassC
+:ClassC rdf:type owl:Class ;
+        rdfs:subClassOf :IVDRRiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassD
+:ClassD rdf:type owl:Class ;
+        rdfs:subClassOf :IVDRRiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassI
+:ClassI rdf:type owl:Class ;
+        rdfs:subClassOf :MDRRiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassIII
+:ClassIII rdf:type owl:Class ;
+          rdfs:subClassOf :MDRRiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassIIa
+:ClassIIa rdf:type owl:Class ;
+          rdfs:subClassOf :MDRRiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassIIb
+:ClassIIb rdf:type owl:Class ;
+          rdfs:subClassOf :MDRRiskClass .
+
+
+###  http://example.org/pec2/medical-devices#CompetentAuthority
+:CompetentAuthority rdf:type owl:Class ;
+                    rdfs:comment "Regulatory competent authority."@en ;
+                    rdfs:label "Competent Authority"@en .
+
+
+###  http://example.org/pec2/medical-devices#CorrectiveActionType
+:CorrectiveActionType rdf:type owl:Class ;
+                      rdfs:comment "Action type."@en ;
+                      rdfs:label "Corrective Action Type"@en .
+
+
+###  http://example.org/pec2/medical-devices#Country
+:Country rdf:type owl:Class ;
+         rdfs:comment "Country."@en ;
+         rdfs:label "Country"@en .
+
+
+###  http://example.org/pec2/medical-devices#DeviceType
+:DeviceType rdf:type owl:Class ;
+            rdfs:comment "Controlled device type."@en ;
+            rdfs:label "Device Type"@en .
+
+
+###  http://example.org/pec2/medical-devices#FieldSafetyCorrectiveAction
+:FieldSafetyCorrectiveAction rdf:type owl:Class ;
+                             rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                               owl:onProperty :correctsIncident ;
+                                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                               owl:onClass :Incident
+                                             ] ;
+                             rdfs:comment "Field safety corrective action."@en ;
+                             rdfs:label "Field Safety Corrective Action"@en .
+
+
+###  http://example.org/pec2/medical-devices#HighRiskDevice
+:HighRiskDevice rdf:type owl:Class ;
+                rdfs:subClassOf :MedicalDevice ;
+                rdfs:comment "Device classified as high risk."@en ;
+                rdfs:label "High Risk Device"@en .
+
+
+###  http://example.org/pec2/medical-devices#IVDRFramework
+:IVDRFramework rdf:type owl:Class ;
+               rdfs:subClassOf :RegulatoryFramework ;
+               rdfs:comment "IVDR Regulation framework."@en ;
+               rdfs:label "IVDR Framework"@en .
+
+
+###  http://example.org/pec2/medical-devices#IVDRRiskClass
+:IVDRRiskClass rdf:type owl:Class ;
+               rdfs:subClassOf :RiskClass ;
+               rdfs:comment "IVDR risk class."@en ;
+               rdfs:label "IVDR Risk Class"@en .
+
+
+###  http://example.org/pec2/medical-devices#ImplantableActiveDevice
+:ImplantableActiveDevice rdf:type owl:Class ;
+                         rdfs:subClassOf :MedicalDevice .
+
+
+###  http://example.org/pec2/medical-devices#ImplantableDevice
+:ImplantableDevice rdf:type owl:Class ;
+                   rdfs:subClassOf :MedicalDevice .
+
+
+###  http://example.org/pec2/medical-devices#InVitroDiagnosticDevice
+:InVitroDiagnosticDevice rdf:type owl:Class ;
+                         rdfs:subClassOf :MedicalDevice .
+
+
+###  http://example.org/pec2/medical-devices#Incident
+:Incident rdf:type owl:Class ;
+          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty :involvesDevice ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onClass :MedicalDevice
+                          ] ;
+          rdfs:comment "Reported incident."@en ;
+          rdfs:label "Incident"@en .
+
+
+###  http://example.org/pec2/medical-devices#IncidentType
+:IncidentType rdf:type owl:Class ;
+              rdfs:comment "Incident type."@en ;
+              rdfs:label "Incident Type"@en .
+
+
+###  http://example.org/pec2/medical-devices#MDRFramework
+:MDRFramework rdf:type owl:Class ;
+              rdfs:subClassOf :RegulatoryFramework ;
+              rdfs:comment "MDR Regulation framework."@en ;
+              rdfs:label "MDR Framework"@en .
+
+
+###  http://example.org/pec2/medical-devices#MDRRiskClass
+:MDRRiskClass rdf:type owl:Class ;
+              rdfs:subClassOf :RiskClass ;
+              rdfs:comment "MDR risk class."@en ;
+              rdfs:label "MDR Risk Class"@en .
+
+
+###  http://example.org/pec2/medical-devices#ManagedIncident
+:ManagedIncident rdf:type owl:Class ;
+                 rdfs:subClassOf :Incident ;
+                 rdfs:comment "Incident with associated FSCA."@en ;
+                 rdfs:label "Managed Incident"@en .
+
+
+###  http://example.org/pec2/medical-devices#Manufacturer
+:Manufacturer rdf:type owl:Class ;
+              rdfs:comment "Device manufacturer."@en ;
+              rdfs:label "Manufacturer"@en .
+
+
+###  http://example.org/pec2/medical-devices#MedicalDevice
+:MedicalDevice rdf:type owl:Class ;
+               rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                 owl:onProperty :hasManufacturer ;
+                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onClass :Manufacturer
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty :hasRiskClass ;
+                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onClass :RiskClass
+                               ] .
+
+
+###  http://example.org/pec2/medical-devices#NonSeriousIncident
+:NonSeriousIncident rdf:type owl:Class ;
+                    rdfs:subClassOf :Incident ;
+                    rdfs:comment "Non serious incident."@en ;
+                    rdfs:label "Non Serious Incident"@en .
+
+
+###  http://example.org/pec2/medical-devices#PatientSex
+:PatientSex rdf:type owl:Class ;
+            rdfs:comment "Patient sex."@en ;
+            rdfs:label "Patient Sex"@en .
+
+
+###  http://example.org/pec2/medical-devices#ProbabilityLevel
+:ProbabilityLevel rdf:type owl:Class ;
+                  rdfs:comment "Probability level."@en ;
+                  rdfs:label "Probability Level"@en .
+
+
+###  http://example.org/pec2/medical-devices#RegulatoryFramework
+:RegulatoryFramework rdf:type owl:Class ;
+                     rdfs:comment "Applicable regulatory framework."@en ;
+                     rdfs:label "Regulatory Framework"@en .
+
+
+###  http://example.org/pec2/medical-devices#Risk
+:Risk rdf:type owl:Class ;
+      rdfs:comment "Identified risk."@en ;
+      rdfs:label "Risk"@en .
+
+
+###  http://example.org/pec2/medical-devices#RiskCategory
+:RiskCategory rdf:type owl:Class ;
+              rdfs:comment "Risk category."@en ;
+              rdfs:label "Risk Category"@en .
+
+
+###  http://example.org/pec2/medical-devices#RiskClass
+:RiskClass rdf:type owl:Class ;
+           rdfs:comment "Regulatory risk class."@en ;
+           rdfs:label "Risk Class"@en .
+
+
+###  http://example.org/pec2/medical-devices#RiskType
+:RiskType rdf:type owl:Class ;
+          rdfs:comment "Risk type."@en ;
+          rdfs:label "Risk Type"@en .
+
+
+###  http://example.org/pec2/medical-devices#RiskyDevice
+:RiskyDevice rdf:type owl:Class ;
+             rdfs:subClassOf :MedicalDevice ;
+             rdfs:comment "Device involved in an incident."@en ;
+             rdfs:label "Risky Device"@en .
+
+
+###  http://example.org/pec2/medical-devices#SeriousIncident
+:SeriousIncident rdf:type owl:Class ;
+                 rdfs:subClassOf :Incident .
+
+
+###  http://example.org/pec2/medical-devices#SeverityLevel
+:SeverityLevel rdf:type owl:Class ;
+               rdfs:comment "Severity level."@en ;
+               rdfs:label "Severity Level"@en .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://dbpedia.org/resource/France
+<http://dbpedia.org/resource/France> rdf:type owl:NamedIndividual ;
+                                     owl:sameAs :France .
+
+
+###  http://example.org/pec2/medical-devices#France
+
+###  http://dbpedia.org/resource/Germany
+<http://dbpedia.org/resource/Germany> rdf:type owl:NamedIndividual ;
+                                      owl:sameAs :Germany .
+
+
+###  http://example.org/pec2/medical-devices#Germany
+
+###  http://dbpedia.org/resource/Medical_device
+<http://dbpedia.org/resource/Medical_device> rdf:type owl:NamedIndividual ;
+                                             owl:sameAs :MedicalDevice .
+
+
+###  http://example.org/pec2/medical-devices#MedicalDevice
+:MedicalDevice rdf:type owl:NamedIndividual .
+
+
+###  http://dbpedia.org/resource/Republic_of_Ireland
+<http://dbpedia.org/resource/Republic_of_Ireland> rdf:type owl:NamedIndividual ;
+                                                  owl:sameAs :Ireland .
+
+
+###  http://example.org/pec2/medical-devices#Ireland
+
+###  http://dbpedia.org/resource/Spain
+<http://dbpedia.org/resource/Spain> rdf:type owl:NamedIndividual ;
+                                    owl:sameAs :Spain .
+
+
+###  http://example.org/pec2/medical-devices#Spain
+
+###  http://example.org/pec2/medical-devices#ActiveDevice
+:ActiveDevice rdf:type owl:NamedIndividual ,
+                       :DeviceType .
+
+
+###  http://example.org/pec2/medical-devices#ActiveImplant
+:ActiveImplant rdf:type owl:NamedIndividual ,
+                        :DeviceType .
+
+
+###  http://example.org/pec2/medical-devices#Agence_f_d_rale_des_m_dicaments_et_des_produits_de_sant___AFMPS
+:Agence_f_d_rale_des_m_dicaments_et_des_produits_de_sant___AFMPS rdf:type owl:NamedIndividual ,
+                                                                          :CompetentAuthority ;
+                                                                 rdfs:comment "CompetentAuthority value from CSV."@en ;
+                                                                 rdfs:label "Agence fédérale des médicaments et des produits de santé (AFMPS)"@en .
+
+
+###  http://example.org/pec2/medical-devices#Agence_nationale_de_s_curit__du_m_dicament__ANSM
+:Agence_nationale_de_s_curit__du_m_dicament__ANSM rdf:type owl:NamedIndividual ,
+                                                           :CompetentAuthority ;
+                                                  rdfs:comment "CompetentAuthority value from CSV."@en ;
+                                                  rdfs:label "Agence nationale de sécurité du médicament (ANSM)"@en .
+
+
+###  http://example.org/pec2/medical-devices#Belgium
+:Belgium rdf:type owl:NamedIndividual ,
+                  :Country ;
+         rdfs:comment "Country value from CSV."@en ;
+         rdfs:label "Belgium"@en .
+
+
+###  http://example.org/pec2/medical-devices#Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte__BfArM
+:Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte__BfArM rdf:type owl:NamedIndividual ,
+                                                                     :CompetentAuthority ;
+                                                            rdfs:comment "CompetentAuthority value from CSV."@en ;
+                                                            rdfs:label "Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM)"@en .
+
+
+###  http://example.org/pec2/medical-devices#ClassA
+:ClassA rdf:type owl:NamedIndividual ,
+                 :RiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassB
+:ClassB rdf:type owl:NamedIndividual ,
+                 :RiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassC
+:ClassC rdf:type owl:NamedIndividual ,
+                 :RiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassD
+:ClassD rdf:type owl:NamedIndividual ,
+                 :RiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassI
+:ClassI rdf:type owl:NamedIndividual ,
+                 :RiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassIII
+:ClassIII rdf:type owl:NamedIndividual ,
+                   :RiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassIIa
+:ClassIIa rdf:type owl:NamedIndividual ,
+                   :RiskClass .
+
+
+###  http://example.org/pec2/medical-devices#ClassIIb
+:ClassIIb rdf:type owl:NamedIndividual ,
+                   :RiskClass .
+
+
+###  http://example.org/pec2/medical-devices#Closed
+:Closed rdf:type owl:NamedIndividual ,
+                 :ActionStatus ;
+        rdfs:comment "ActionStatus value from CSV."@en ;
+        rdfs:label "Closed"@en .
+
+
+###  http://example.org/pec2/medical-devices#ContaminationRisk
+:ContaminationRisk rdf:type owl:NamedIndividual ,
+                            :RiskType ;
+                   rdfs:comment "RiskType value from CSV."@en ;
+                   rdfs:label "ContaminationRisk"@en .
+
+
+###  http://example.org/pec2/medical-devices#Critical
+:Critical rdf:type owl:NamedIndividual ,
+                   :SeverityLevel ;
+          rdfs:comment "SeverityLevel value from CSV."@en ;
+          rdfs:label "Critical"@en .
+
+
+###  http://example.org/pec2/medical-devices#CybersecurityRisk
+:CybersecurityRisk rdf:type owl:NamedIndividual ,
+                            :RiskType ;
+                   rdfs:comment "RiskType value from CSV."@en ;
+                   rdfs:label "CybersecurityRisk"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_001
+:DEV_001 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ImplantableActiveDevice ;
+         :hasManufacturer :MAN_001 ;
+         :hasRiskClass :ClassIII ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-001" ;
+         :hasDeviceName "HeartMate 3 LVAD" ;
+         :hasIntendedPurpose "Ventricular assist device for end-stage heart failure" ;
+         :hasUdiDi "(01)00380740009095" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "true"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device HeartMate 3 LVAD from dispositivos.csv."@en ;
+         rdfs:label "HeartMate 3 LVAD"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_002
+:DEV_002 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ActiveImplant ;
+         :hasManufacturer :MAN_001 ;
+         :hasRiskClass :ClassIII ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-002" ;
+         :hasDeviceName "Micra AV Transcatheter Pacing System" ;
+         :hasIntendedPurpose "Leadless cardiac pacemaker for atrioventricular synchrony" ;
+         :hasUdiDi "(01)00380740009112" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "true"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device Micra AV Transcatheter Pacing System from dispositivos.csv."@en ;
+         rdfs:label "Micra AV Transcatheter Pacing System"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_003
+:DEV_003 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ImplantableDevice ;
+         :hasManufacturer :MAN_002 ;
+         :hasRiskClass :ClassIII ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-003" ;
+         :hasDeviceName "Portico Transcatheter Heart Valve" ;
+         :hasIntendedPurpose "Transcatheter aortic valve replacement (TAVI)" ;
+         :hasUdiDi "(01)00800002222291" ;
+         :isActive "false"^^xsd:boolean ;
+         :isImplantable "true"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device Portico Transcatheter Heart Valve from dispositivos.csv."@en ;
+         rdfs:label "Portico Transcatheter Heart Valve"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_004
+:DEV_004 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ImplantableActiveDevice ;
+         :hasManufacturer :MAN_006 ;
+         :hasRiskClass :ClassIIb ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-004" ;
+         :hasDeviceName "SYNERGY Stent System" ;
+         :hasIntendedPurpose "Drug-eluting coronary stent" ;
+         :hasUdiDi "(01)08714729002817" ;
+         :isActive "false"^^xsd:boolean ;
+         :isImplantable "true"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device SYNERGY Stent System from dispositivos.csv."@en ;
+         rdfs:label "SYNERGY Stent System"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_005
+:DEV_005 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ActiveImplant ;
+         :hasManufacturer :MAN_006 ;
+         :hasRiskClass :ClassIII ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-005" ;
+         :hasDeviceName "ACUITY X4 Quadripolar LV Lead" ;
+         :hasIntendedPurpose "Cardiac resynchronization therapy lead" ;
+         :hasUdiDi "(01)08714729004873" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "true"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device ACUITY X4 Quadripolar LV Lead from dispositivos.csv."@en ;
+         rdfs:label "ACUITY X4 Quadripolar LV Lead"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_006
+:DEV_006 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :SingleUseDevice ;
+         :hasManufacturer :MAN_004 ;
+         :hasRiskClass :ClassIIb ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-006" ;
+         :hasDeviceName "STELLAREX Drug-Coated Balloon" ;
+         :hasIntendedPurpose "Peripheral artery drug-coated angioplasty balloon" ;
+         :hasUdiDi "(01)08718998000001" ;
+         :isActive "false"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device STELLAREX Drug-Coated Balloon from dispositivos.csv."@en ;
+         rdfs:label "STELLAREX Drug-Coated Balloon"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_007
+:DEV_007 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ActiveDevice ;
+         :hasManufacturer :MAN_003 ;
+         :hasRiskClass :ClassIIa ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-007" ;
+         :hasDeviceName "ACUSON Sequoia Ultrasound" ;
+         :hasIntendedPurpose "Diagnostic ultrasound imaging system" ;
+         :hasUdiDi "(01)04054839450001" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "true"^^xsd:boolean ;
+         rdfs:comment "Device ACUSON Sequoia Ultrasound from dispositivos.csv."@en ;
+         rdfs:label "ACUSON Sequoia Ultrasound"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_008
+:DEV_008 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ActiveDevice ;
+         :hasManufacturer :MAN_003 ;
+         :hasRiskClass :ClassIIa ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-008" ;
+         :hasDeviceName "MAGNETOM Vida MRI System" ;
+         :hasIntendedPurpose "Magnetic resonance imaging system 3T" ;
+         :hasUdiDi "(01)04054839460002" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "true"^^xsd:boolean ;
+         rdfs:comment "Device MAGNETOM Vida MRI System from dispositivos.csv."@en ;
+         rdfs:label "MAGNETOM Vida MRI System"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_009
+:DEV_009 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ImplantableDevice ;
+         :hasManufacturer :MAN_010 ;
+         :hasRiskClass :ClassIII ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-009" ;
+         :hasDeviceName "Persona Knee System" ;
+         :hasIntendedPurpose "Total knee arthroplasty implant system" ;
+         :hasUdiDi "(01)07612345001001" ;
+         :isActive "false"^^xsd:boolean ;
+         :isImplantable "true"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device Persona Knee System from dispositivos.csv."@en ;
+         rdfs:label "Persona Knee System"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_010
+:DEV_010 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ImplantableDevice ;
+         :hasManufacturer :MAN_007 ;
+         :hasRiskClass :ClassIII ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-010" ;
+         :hasDeviceName "TRITON Total Hip System" ;
+         :hasIntendedPurpose "Ceramic-on-ceramic total hip replacement" ;
+         :hasUdiDi "(01)09876543002002" ;
+         :isActive "false"^^xsd:boolean ;
+         :isImplantable "true"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device TRITON Total Hip System from dispositivos.csv."@en ;
+         rdfs:label "TRITON Total Hip System"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_011
+:DEV_011 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ActiveImplant ;
+         :hasManufacturer :MAN_011 ;
+         :hasRiskClass :ClassIII ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-011" ;
+         :hasDeviceName "Iluvien Intravitreal Implant" ;
+         :hasIntendedPurpose "Sustained-release fluocinolone acetonide ocular implant" ;
+         :hasUdiDi "(01)05391520001011" ;
+         :isActive "false"^^xsd:boolean ;
+         :isImplantable "true"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device Iluvien Intravitreal Implant from dispositivos.csv."@en ;
+         rdfs:label "Iluvien Intravitreal Implant"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_012
+:DEV_012 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ActiveImplant ;
+         :hasManufacturer :MAN_008 ;
+         :hasRiskClass :ClassIII ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-012" ;
+         :hasDeviceName "Viva Cardiac Resynchronization Defibrillator" ;
+         :hasIntendedPurpose "Cardiac resynchronization therapy with defibrillation" ;
+         :hasUdiDi "(01)04012099001012" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "true"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device Viva Cardiac Resynchronization Defibrillator from dispositivos.csv."@en ;
+         rdfs:label "Viva Cardiac Resynchronization Defibrillator"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_013
+:DEV_013 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ActiveDevice ;
+         :hasManufacturer :MAN_012 ;
+         :hasRiskClass :ClassIIb ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-013" ;
+         :hasDeviceName "ATERA Mechanical Ventilator" ;
+         :hasIntendedPurpose "ICU mechanical ventilator with pressure and volume modes" ;
+         :hasUdiDi "(01)04046539001013" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "true"^^xsd:boolean ;
+         rdfs:comment "Device ATERA Mechanical Ventilator from dispositivos.csv."@en ;
+         rdfs:label "ATERA Mechanical Ventilator"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_014
+:DEV_014 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ActiveDevice ;
+         :hasManufacturer :MAN_004 ;
+         :hasRiskClass :ClassIIa ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-014" ;
+         :hasDeviceName "Lumify Portable Ultrasound" ;
+         :hasIntendedPurpose "Handheld point-of-care ultrasound probe" ;
+         :hasUdiDi "(01)08718998001014" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "true"^^xsd:boolean ;
+         rdfs:comment "Device Lumify Portable Ultrasound from dispositivos.csv."@en ;
+         rdfs:label "Lumify Portable Ultrasound"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_015
+:DEV_015 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ActiveDevice ;
+         :hasManufacturer :MAN_013 ;
+         :hasRiskClass :ClassIIb ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-015" ;
+         :hasDeviceName "Hemodialysis Machine 5008S" ;
+         :hasIntendedPurpose "High-volume online hemodiafiltration machine" ;
+         :hasUdiDi "(01)04547597001015" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "true"^^xsd:boolean ;
+         rdfs:comment "Device Hemodialysis Machine 5008S from dispositivos.csv."@en ;
+         rdfs:label "Hemodialysis Machine 5008S"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_016
+:DEV_016 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :InVitroDiagnosticDevice ;
+         :hasManufacturer :MAN_005 ;
+         :hasRiskClass :ClassC ;
+         :regulatedUnder :IVDR ;
+         :hasDeviceId "DEV-016" ;
+         :hasDeviceName "cobas e 801 Immunoassay Analyzer" ;
+         :hasIntendedPurpose "Automated immunoassay analyzer for clinical laboratory" ;
+         :hasUdiDi "(01)04015630001016" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "true"^^xsd:boolean ;
+         :isReusable "true"^^xsd:boolean ;
+         rdfs:comment "Device cobas e 801 Immunoassay Analyzer from dispositivos.csv."@en ;
+         rdfs:label "cobas e 801 Immunoassay Analyzer"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_017
+:DEV_017 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :InVitroDiagnosticDevice ;
+         :hasManufacturer :MAN_005 ;
+         :hasRiskClass :ClassC ;
+         :regulatedUnder :IVDR ;
+         :hasDeviceId "DEV-017" ;
+         :hasDeviceName "cobas SARS-CoV-2 RT-PCR Test" ;
+         :hasIntendedPurpose "Molecular diagnostic test for SARS-CoV-2 detection" ;
+         :hasUdiDi "(01)04015630001017" ;
+         :isActive "false"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "true"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device cobas SARS-CoV-2 RT-PCR Test from dispositivos.csv."@en ;
+         rdfs:label "cobas SARS-CoV-2 RT-PCR Test"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_018
+:DEV_018 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :InVitroDiagnosticDevice ;
+         :hasManufacturer :MAN_015 ;
+         :hasRiskClass :ClassD ;
+         :regulatedUnder :IVDR ;
+         :hasDeviceId "DEV-018" ;
+         :hasDeviceName "VIDAS HIV DUO Ultra" ;
+         :hasIntendedPurpose "Combined HIV Ag/Ab detection assay" ;
+         :hasUdiDi "(01)03760027001018" ;
+         :isActive "false"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "true"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device VIDAS HIV DUO Ultra from dispositivos.csv."@en ;
+         rdfs:label "VIDAS HIV DUO Ultra"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_019
+:DEV_019 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :InVitroDiagnosticDevice ;
+         :hasManufacturer :MAN_014 ;
+         :hasRiskClass :ClassC ;
+         :regulatedUnder :IVDR ;
+         :hasDeviceId "DEV-019" ;
+         :hasDeviceName "PROGENSA PCA3 Assay" ;
+         :hasIntendedPurpose "Urine-based prostate cancer diagnosis assay" ;
+         :hasUdiDi "(01)07000087001019" ;
+         :isActive "false"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "true"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device PROGENSA PCA3 Assay from dispositivos.csv."@en ;
+         rdfs:label "PROGENSA PCA3 Assay"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_020
+:DEV_020 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :InVitroDiagnosticDevice ;
+         :hasManufacturer :MAN_002 ;
+         :hasRiskClass :ClassD ;
+         :regulatedUnder :IVDR ;
+         :hasDeviceId "DEV-020" ;
+         :hasDeviceName "Harmony Prenatal Test" ;
+         :hasIntendedPurpose "Non-invasive prenatal testing (NIPT) for aneuploidies" ;
+         :hasUdiDi "(01)00800002001020" ;
+         :isActive "false"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "true"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device Harmony Prenatal Test from dispositivos.csv."@en ;
+         rdfs:label "Harmony Prenatal Test"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_021
+:DEV_021 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :SelfTestDevice ;
+         :hasManufacturer :MAN_009 ;
+         :hasRiskClass :ClassC ;
+         :regulatedUnder :IVDR ;
+         :hasDeviceId "DEV-021" ;
+         :hasDeviceName "OPTIGA Glucose Monitoring System" ;
+         :hasIntendedPurpose "Continuous glucose monitor for patients with diabetes" ;
+         :hasUdiDi "(01)07300000001021" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "true"^^xsd:boolean ;
+         :isReusable "true"^^xsd:boolean ;
+         rdfs:comment "Device OPTIGA Glucose Monitoring System from dispositivos.csv."@en ;
+         rdfs:label "OPTIGA Glucose Monitoring System"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_022
+:DEV_022 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ActiveDevice ;
+         :hasManufacturer :MAN_009 ;
+         :hasRiskClass :ClassIIa ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-022" ;
+         :hasDeviceName "BeneVision N1 Patient Monitor" ;
+         :hasIntendedPurpose "Portable patient monitor for vital signs" ;
+         :hasUdiDi "(01)07300000001022" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "true"^^xsd:boolean ;
+         rdfs:comment "Device BeneVision N1 Patient Monitor from dispositivos.csv."@en ;
+         rdfs:label "BeneVision N1 Patient Monitor"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_023
+:DEV_023 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ActiveImplant ;
+         :hasManufacturer :MAN_008 ;
+         :hasRiskClass :ClassIII ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-023" ;
+         :hasDeviceName "Tivoli II Cochlear Implant" ;
+         :hasIntendedPurpose "Active cochlear implant for sensorineural hearing loss" ;
+         :hasUdiDi "(01)04012099001023" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "true"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device Tivoli II Cochlear Implant from dispositivos.csv."@en ;
+         rdfs:label "Tivoli II Cochlear Implant"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_024
+:DEV_024 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ActiveDevice ;
+         :hasManufacturer :MAN_002 ;
+         :hasRiskClass :ClassIIb ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-024" ;
+         :hasDeviceName "Infusion Pump Plum 360" ;
+         :hasIntendedPurpose "Large volume infusion pump with drug library" ;
+         :hasUdiDi "(01)00800002001024" ;
+         :isActive "true"^^xsd:boolean ;
+         :isImplantable "false"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "true"^^xsd:boolean ;
+         rdfs:comment "Device Infusion Pump Plum 360 from dispositivos.csv."@en ;
+         rdfs:label "Infusion Pump Plum 360"@en .
+
+
+###  http://example.org/pec2/medical-devices#DEV_025
+:DEV_025 rdf:type owl:NamedIndividual ,
+                  :MedicalDevice ;
+         :hasDeviceType :ImplantableDevice ;
+         :hasManufacturer :MAN_011 ;
+         :hasRiskClass :ClassIII ;
+         :regulatedUnder :MDR ;
+         :hasDeviceId "DEV-025" ;
+         :hasDeviceName "ValveXpert Transcatheter Mitral Valve" ;
+         :hasIntendedPurpose "Transcatheter mitral valve replacement system" ;
+         :hasUdiDi "(01)05391520001025" ;
+         :isActive "false"^^xsd:boolean ;
+         :isImplantable "true"^^xsd:boolean ;
+         :isIvd "false"^^xsd:boolean ;
+         :isReusable "false"^^xsd:boolean ;
+         rdfs:comment "Device ValveXpert Transcatheter Mitral Valve from dispositivos.csv."@en ;
+         rdfs:label "ValveXpert Transcatheter Mitral Valve"@en .
+
+
+###  http://example.org/pec2/medical-devices#Denmark
+:Denmark rdf:type owl:NamedIndividual ,
+                  :Country ;
+         rdfs:comment "Country value from CSV."@en ;
+         rdfs:label "Denmark"@en .
+
+
+###  http://example.org/pec2/medical-devices#Device_Failure
+:Device_Failure rdf:type owl:NamedIndividual ,
+                         :RiskCategory ;
+                rdfs:comment "RiskCategory value from CSV."@en ;
+                rdfs:label "Device Failure"@en .
+
+
+###  http://example.org/pec2/medical-devices#Device_Performance
+:Device_Performance rdf:type owl:NamedIndividual ,
+                             :RiskCategory ;
+                    rdfs:comment "RiskCategory value from CSV."@en ;
+                    rdfs:label "Device Performance"@en .
+
+
+###  http://example.org/pec2/medical-devices#Device_Safety
+:Device_Safety rdf:type owl:NamedIndividual ,
+                        :RiskCategory ;
+               rdfs:comment "RiskCategory value from CSV."@en ;
+               rdfs:label "Device Safety"@en .
+
+
+###  http://example.org/pec2/medical-devices#DiagnosticRisk
+:DiagnosticRisk rdf:type owl:NamedIndividual ,
+                         :RiskType ;
+                rdfs:comment "RiskType value from CSV."@en ;
+                rdfs:label "DiagnosticRisk"@en .
+
+
+###  http://example.org/pec2/medical-devices#Diagnostic_Error
+:Diagnostic_Error rdf:type owl:NamedIndividual ,
+                           :RiskCategory ;
+                  rdfs:comment "RiskCategory value from CSV."@en ;
+                  rdfs:label "Diagnostic Error"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_001
+:FSCA_001 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_001 ;
+          :hasActionStatus :Open ;
+          :hasActionType :SafetyAlert ;
+          :hasActionDate "2024-02-01"^^xsd:date ;
+          :hasCountriesAffected "EU-wide" ;
+          :hasDevicesAffected "850" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000001" ;
+          :hasFscaDescription "Safety alert issued to all implanting centres regarding anticoagulation protocol update for HeartMate 3 to reduce device thrombosis risk. INR target range revised to 2.0–3.0." ;
+          :hasFscaId "FSCA-001" ;
+          :hasScope "All HeartMate 3 LVAD units implanted since 2020" ;
+          rdfs:comment "FSCA FSCA-001 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-001"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_002
+:FSCA_002 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_002 ;
+          :hasActionStatus :Closed ;
+          :hasActionType :Recall ;
+          :hasActionDate "2024-02-28"^^xsd:date ;
+          :hasClosureDate "2024-05-31"^^xsd:date ;
+          :hasCountriesAffected "EU-wide + UK" ;
+          :hasDevicesAffected "1240" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000002" ;
+          :hasFscaDescription "Voluntary recall of affected Micra AV lots due to premature battery depletion. Replacement units provided. 97% of affected devices successfully replaced." ;
+          :hasFscaId "FSCA-002" ;
+          :hasScope "Micra AV lots manufactured between 2022-09 and 2023-03" ;
+          rdfs:comment "FSCA FSCA-002 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-002"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_003
+:FSCA_003 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_003 ;
+          :hasActionStatus :Closed ;
+          :hasActionType :InSituCorrection ;
+          :hasActionDate "2024-03-15"^^xsd:date ;
+          :hasClosureDate "2024-06-30"^^xsd:date ;
+          :hasCountriesAffected "EU-wide" ;
+          :hasDevicesAffected "320" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000003" ;
+          :hasFscaDescription "Enhanced deployment training and updated IFU for Portico valve implantation technique. New implantation checklist mandatory for all TAVI centres." ;
+          :hasFscaId "FSCA-003" ;
+          :hasScope "Portico THV sizes 23mm and 25mm from lots before 2023-11" ;
+          rdfs:comment "FSCA FSCA-003 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-003"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_004
+:FSCA_004 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_005 ;
+          :hasActionStatus :Open ;
+          :hasActionType :SafetyAlert ;
+          :hasActionDate "2024-04-10"^^xsd:date ;
+          :hasCountriesAffected "EU-wide" ;
+          :hasDevicesAffected "2100" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000004" ;
+          :hasFscaDescription "Safety communication to implanting cardiologists regarding optimal fixation technique for ACUITY X4 lead. Enhanced fluoroscopy verification protocol at implantation." ;
+          :hasFscaId "FSCA-004" ;
+          :hasScope "All ACUITY X4 quadripolar LV leads" ;
+          rdfs:comment "FSCA FSCA-004 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-004"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_005
+:FSCA_005 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_007 ;
+          :hasActionStatus :Closed ;
+          :hasActionType :InSituCorrection ;
+          :hasActionDate "2024-05-20"^^xsd:date ;
+          :hasClosureDate "2024-09-30"^^xsd:date ;
+          :hasCountriesAffected "EU-wide + Switzerland" ;
+          :hasDevicesAffected "780" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000005" ;
+          :hasFscaDescription "Enhanced surveillance programme: annual DEXA scan and serum particle monitoring for patients with affected tibial inserts. Patients contacted individually." ;
+          :hasFscaId "FSCA-005" ;
+          :hasScope "Persona Knee tibial inserts with lot numbers PN-2019-* to PN-2021-*" ;
+          rdfs:comment "FSCA FSCA-005 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-005"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_006
+:FSCA_006 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_008 ;
+          :hasActionStatus :Open ;
+          :hasActionType :Recall ;
+          :hasActionDate "2024-05-30"^^xsd:date ;
+          :hasCountriesAffected "EU-wide" ;
+          :hasDevicesAffected "540" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000006" ;
+          :hasFscaDescription "Urgent safety recall due to elevated metal ion levels. Revision surgery recommended for patients with serum cobalt >7 ppb or symptomatic ALTR. Replacement implants provided." ;
+          :hasFscaId "FSCA-006" ;
+          :hasScope "TRITON Total Hip ceramic-on-ceramic 28mm heads from lots TH-2020-* and TH-2021-*" ;
+          rdfs:comment "FSCA FSCA-006 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-006"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_007
+:FSCA_007 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_009 ;
+          :hasActionStatus :Closed ;
+          :hasActionType :UserNotice ;
+          :hasActionDate "2024-05-25"^^xsd:date ;
+          :hasClosureDate "2024-07-31"^^xsd:date ;
+          :hasCountriesAffected "EU-wide + UK" ;
+          :hasDevicesAffected "4300" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000007" ;
+          :hasFscaDescription "Urgent safety notice regarding MRI scanning protocol. Updated MRI-conditional guidelines issued. Mandatory reprogramming required before any MRI scan. Programmer software update v3.2 released." ;
+          :hasFscaId "FSCA-007" ;
+          :hasScope "All Viva CRT-D devices" ;
+          rdfs:comment "FSCA FSCA-007 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-007"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_008
+:FSCA_008 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_010 ;
+          :hasActionStatus :Closed ;
+          :hasActionType :Recall ;
+          :hasActionDate "2024-06-05"^^xsd:date ;
+          :hasClosureDate "2024-08-15"^^xsd:date ;
+          :hasCountriesAffected "EU-wide" ;
+          :hasDevicesAffected "180" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000008" ;
+          :hasFscaDescription "Software recall: mandatory update to version 2.2.0 resolving FiO2 calibration error. Biomedical engineers visited all affected units within 14 days. Field service documentation required." ;
+          :hasFscaId "FSCA-008" ;
+          :hasScope "ATERA ventilators with software version 2.1.3" ;
+          rdfs:comment "FSCA FSCA-008 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-008"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_009
+:FSCA_009 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_011 ;
+          :hasActionStatus :Closed ;
+          :hasActionType :UserNotice ;
+          :hasActionDate "2024-06-20"^^xsd:date ;
+          :hasClosureDate "2024-09-30"^^xsd:date ;
+          :hasCountriesAffected "EU-wide" ;
+          :hasDevicesAffected "620" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000009" ;
+          :hasFscaDescription "Customer field notification regarding biotin interference in TSH assay. Updated sample preparation protocol and interference screening algorithm released via software update 4.1.2." ;
+          :hasFscaId "FSCA-009" ;
+          :hasScope "All cobas e 801 immunoassay analysers" ;
+          rdfs:comment "FSCA FSCA-009 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-009"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_010
+:FSCA_010 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_012 ;
+          :hasActionStatus :Closed ;
+          :hasActionType :Recall ;
+          :hasActionDate "2024-06-30"^^xsd:date ;
+          :hasClosureDate "2024-08-31"^^xsd:date ;
+          :hasCountriesAffected "EU-wide + Norway + Iceland" ;
+          :hasDevicesAffected "12500 tests" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000010" ;
+          :hasFscaDescription "Immediate quarantine and replacement of affected reagent lots. Reflex testing protocol issued. All positive results from affected lots to be re-confirmed. New primer design covering BA.2.86 released." ;
+          :hasFscaId "FSCA-010" ;
+          :hasScope "cobas SARS-CoV-2 RT-PCR reagent lot numbers CV-2024-0312 to CV-2024-0318" ;
+          rdfs:comment "FSCA FSCA-010 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-010"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_011
+:FSCA_011 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_014 ;
+          :hasActionStatus :Open ;
+          :hasActionType :InSituCorrection ;
+          :hasActionDate "2024-08-01"^^xsd:date ;
+          :hasCountriesAffected "EU-wide" ;
+          :hasDevicesAffected "3200" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000011" ;
+          :hasFscaDescription "Enhanced calibration protocol issued. Firmware update v1.8.5 mandatory improving temperature compensation algorithm. Patients instructed to perform confirmatory finger-stick at glucose readings <4.5 or >13.9 mmol/L." ;
+          :hasFscaId "FSCA-011" ;
+          :hasScope "All OPTIGA CGM sensors from manufacturing site GE-SGP-2" ;
+          rdfs:comment "FSCA FSCA-011 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-011"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_012
+:FSCA_012 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_015 ;
+          :hasActionStatus :Closed ;
+          :hasActionType :Recall ;
+          :hasActionDate "2024-08-20"^^xsd:date ;
+          :hasClosureDate "2024-10-31"^^xsd:date ;
+          :hasCountriesAffected "EU-wide + UK + Norway" ;
+          :hasDevicesAffected "2870" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000012" ;
+          :hasFscaDescription "Urgent recall and remote software update. Drug library version 4.3.0 deployed correcting decimal point error. All units verified by biomedical engineering before return to clinical use." ;
+          :hasFscaId "FSCA-012" ;
+          :hasScope "Plum 360 infusion pumps with drug library version 4.2.1" ;
+          rdfs:comment "FSCA FSCA-012 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-012"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_013
+:FSCA_013 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_016 ;
+          :hasActionStatus :Open ;
+          :hasActionType :SafetyAlert ;
+          :hasActionDate "2024-09-10"^^xsd:date ;
+          :hasCountriesAffected "EU-wide" ;
+          :hasDevicesAffected "420" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000013" ;
+          :hasFscaDescription "Safety communication regarding outflow graft kinking risk. Updated surgical technique for graft routing issued. Mandatory follow-up CT at 6 months for patients with affected lot numbers." ;
+          :hasFscaId "FSCA-013" ;
+          :hasScope "All HeartMate 3 LVAD units with outflow graft lot OG-2022-*" ;
+          rdfs:comment "FSCA FSCA-013 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-013"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_014
+:FSCA_014 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_017 ;
+          :hasActionStatus :Closed ;
+          :hasActionType :UserNotice ;
+          :hasActionDate "2024-09-25"^^xsd:date ;
+          :hasClosureDate "2024-12-31"^^xsd:date ;
+          :hasCountriesAffected "EU-wide" ;
+          :hasDevicesAffected "1100" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000014" ;
+          :hasFscaDescription "Updated IFU regarding post-operative infection prophylaxis protocol. Extended topical antibiotic course (14 days) mandatory post-insertion. Healthcare professionals notified via direct mail and implanting centre visits." ;
+          :hasFscaId "FSCA-014" ;
+          :hasScope "All Iluvien intravitreal implants" ;
+          rdfs:comment "FSCA FSCA-014 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-014"@en .
+
+
+###  http://example.org/pec2/medical-devices#FSCA_015
+:FSCA_015 rdf:type owl:NamedIndividual ,
+                   :FieldSafetyCorrectiveAction ;
+          :correctsIncident :INC_018 ;
+          :hasActionStatus :Open ;
+          :hasActionType :InSituCorrection ;
+          :hasActionDate "2024-10-01"^^xsd:date ;
+          :hasCountriesAffected "EU-wide" ;
+          :hasDevicesAffected "890" ;
+          :hasEudamedFscaRef "EU-FSCA-2024-000015" ;
+          :hasFscaDescription "Security patch 3.0.1 mandatory deployment disabling unrestricted web interface access. Network segmentation guidance issued to hospital IT departments. Penetration test report provided to competent authorities." ;
+          :hasFscaId "FSCA-015" ;
+          :hasScope "All 5008S hemodialysis machines with network connectivity module v2.x" ;
+          rdfs:comment "FSCA FSCA-015 from acciones_correctivas.csv."@en ;
+          rdfs:label "FSCA-015"@en .
+
+
+###  http://example.org/pec2/medical-devices#France
+:France rdf:type owl:NamedIndividual ,
+                 :Country ;
+        rdfs:comment "Country value from CSV."@en ;
+        rdfs:label "France"@en .
+
+
+###  http://example.org/pec2/medical-devices#Germany
+:Germany rdf:type owl:NamedIndividual ,
+                  :Country ;
+         rdfs:comment "Country value from CSV."@en ;
+         rdfs:label "Germany"@en .
+
+
+###  http://example.org/pec2/medical-devices#Health_Products_Regulatory_Authority__HPRA
+:Health_Products_Regulatory_Authority__HPRA rdf:type owl:NamedIndividual ,
+                                                     :CompetentAuthority ;
+                                            rdfs:comment "CompetentAuthority value from CSV."@en ;
+                                            rdfs:label "Health Products Regulatory Authority (HPRA)"@en .
+
+
+###  http://example.org/pec2/medical-devices#High
+:High rdf:type owl:NamedIndividual ,
+               :ProbabilityLevel ;
+      rdfs:comment "ProbabilityLevel value from CSV."@en ;
+      rdfs:label "High"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_001
+:INC_001 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_003 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_001 ;
+         :reportedBy :MAN_001 ;
+         :reportedInCountry :Germany ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-01-10"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000001" ;
+         :hasEventDate "2024-01-08"^^xsd:date ;
+         :hasIncidentDescription "Patient implanted with HeartMate 3 LVAD developed ischemic stroke 6 months post-implant. Device thrombus confirmed by echocardiography." ;
+         :hasIncidentId "INC-001" ;
+         :hasOutcome "Serious patient injury - embolic stroke" ;
+         :hasPatientAge 58 ;
+         :hasPatientSex "Male" ;
+         :hasReportDate "2024-01-15"^^xsd:date ;
+         rdfs:comment "Incident INC-001 from incidentes.csv."@en ;
+         rdfs:label "INC-001"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_002
+:INC_002 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_009 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_002 ;
+         :reportedBy :MAN_001 ;
+         :reportedInCountry :France ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-02-01"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000002" ;
+         :hasEventDate "2024-01-29"^^xsd:date ;
+         :hasIncidentDescription "Micra AV pacemaker reached elective replacement indicator 14 months earlier than expected longevity specification." ;
+         :hasIncidentId "INC-002" ;
+         :hasOutcome "Device malfunction - premature battery depletion" ;
+         :hasPatientAge 72 ;
+         :hasPatientSex "Female" ;
+         :hasReportDate "2024-02-03"^^xsd:date ;
+         rdfs:comment "Incident INC-002 from incidentes.csv."@en ;
+         rdfs:label "INC-002"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_003
+:INC_003 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_005 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_003 ;
+         :reportedBy :MAN_002 ;
+         :reportedInCountry :Italy ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-02-18"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000003" ;
+         :hasEventDate "2024-02-15"^^xsd:date ;
+         :hasIncidentDescription "Portico valve showed paravalvular leak grade III due to partial migration 2 weeks post-TAVI procedure." ;
+         :hasIncidentId "INC-003" ;
+         :hasOutcome "Surgical intervention required - valve re-anchoring" ;
+         :hasPatientAge 67 ;
+         :hasPatientSex "Male" ;
+         :hasReportDate "2024-02-20"^^xsd:date ;
+         rdfs:comment "Incident INC-003 from incidentes.csv."@en ;
+         rdfs:label "INC-003"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_004
+:INC_004 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_002 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_004 ;
+         :reportedBy :MAN_006 ;
+         :reportedInCountry :Spain ;
+         :hasCorrectiveActionTaken "false"^^xsd:boolean ;
+         :hasDetectionDate "2024-03-03"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000004" ;
+         :hasEventDate "2024-02-28"^^xsd:date ;
+         :hasIncidentDescription "SYNERGY stent fracture detected on angiography 18 months post-implant causing in-stent restenosis." ;
+         :hasIncidentId "INC-004" ;
+         :hasOutcome "Device malfunction - stent fracture" ;
+         :hasPatientAge 55 ;
+         :hasPatientSex "Female" ;
+         :hasReportDate "2024-03-05"^^xsd:date ;
+         rdfs:comment "Incident INC-004 from incidentes.csv."@en ;
+         rdfs:label "INC-004"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_005
+:INC_005 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_006 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_005 ;
+         :reportedBy :MAN_006 ;
+         :reportedInCountry :Netherlands ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-03-16"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000005" ;
+         :hasEventDate "2024-03-12"^^xsd:date ;
+         :hasIncidentDescription "ACUITY X4 lead dislodgement to right ventricle requiring fluoroscopy-guided repositioning." ;
+         :hasIncidentId "INC-005" ;
+         :hasOutcome "Surgical intervention required - lead extraction" ;
+         :hasPatientAge 63 ;
+         :hasPatientSex "Male" ;
+         :hasReportDate "2024-03-18"^^xsd:date ;
+         rdfs:comment "Incident INC-005 from incidentes.csv."@en ;
+         rdfs:label "INC-005"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_006
+:INC_006 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_001 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_007 ;
+         :reportedBy :MAN_003 ;
+         :reportedInCountry :Belgium ;
+         :hasCorrectiveActionTaken "false"^^xsd:boolean ;
+         :hasDetectionDate "2024-04-01"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000006" ;
+         :hasEventDate "2024-04-01"^^xsd:date ;
+         :hasIncidentDescription "ACUSON Sequoia ultrasound system froze mid-examination. Emergency shutdown required; patient examination incomplete." ;
+         :hasIncidentId "INC-006" ;
+         :hasOutcome "Device malfunction - complete system failure" ;
+         :hasPatientSex "nan" ;
+         :hasReportDate "2024-04-02"^^xsd:date ;
+         rdfs:comment "Incident INC-006 from incidentes.csv."@en ;
+         rdfs:label "INC-006"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_007
+:INC_007 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_019 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_009 ;
+         :reportedBy :MAN_010 ;
+         :reportedInCountry :Sweden ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-04-10"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000007" ;
+         :hasEventDate "2024-03-01"^^xsd:date ;
+         :hasIncidentDescription "Persona knee tibial insert showing accelerated polyethylene wear with metallosis confirmed at 3-year revision surgery." ;
+         :hasIncidentId "INC-007" ;
+         :hasOutcome "Patient harm - adverse tissue reaction" ;
+         :hasPatientAge 70 ;
+         :hasPatientSex "Male" ;
+         :hasReportDate "2024-04-14"^^xsd:date ;
+         rdfs:comment "Incident INC-007 from incidentes.csv."@en ;
+         rdfs:label "INC-007"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_008
+:INC_008 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_020 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_010 ;
+         :reportedBy :MAN_007 ;
+         :reportedInCountry :Denmark ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-04-25"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000008" ;
+         :hasEventDate "2024-04-20"^^xsd:date ;
+         :hasIncidentDescription "TRITON hip patient presented with elevated serum cobalt (18 ppb). Adverse local tissue reaction (ALTR) confirmed by MRI." ;
+         :hasIncidentId "INC-008" ;
+         :hasOutcome "Patient harm - cobalt toxicity" ;
+         :hasPatientAge 65 ;
+         :hasPatientSex "Female" ;
+         :hasReportDate "2024-04-28"^^xsd:date ;
+         rdfs:comment "Incident INC-008 from incidentes.csv."@en ;
+         rdfs:label "INC-008"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_009
+:INC_009 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_013 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_012 ;
+         :reportedBy :MAN_008 ;
+         :reportedInCountry :Poland ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-05-04"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000009" ;
+         :hasEventDate "2024-05-03"^^xsd:date ;
+         :hasIncidentDescription "Viva CRT-D delivered inappropriate ICD therapy during MRI scan despite MRI-conditional programming. Patient experienced pain and syncope." ;
+         :hasIncidentId "INC-009" ;
+         :hasOutcome "Inappropriate shock delivery" ;
+         :hasPatientAge 68 ;
+         :hasPatientSex "Male" ;
+         :hasReportDate "2024-05-06"^^xsd:date ;
+         rdfs:comment "Incident INC-009 from incidentes.csv."@en ;
+         rdfs:label "INC-009"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_010
+:INC_010 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_010 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_013 ;
+         :reportedBy :MAN_012 ;
+         :reportedInCountry :Germany ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-05-19"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000010" ;
+         :hasEventDate "2024-05-19"^^xsd:date ;
+         :hasIncidentDescription "ATERA ventilator software version 2.1.3 delivered FiO2 6% lower than set value for patients in ARDS protocol. 3 patients affected." ;
+         :hasIncidentId "INC-010" ;
+         :hasOutcome "Device malfunction - incorrect FiO2 delivery" ;
+         :hasPatientSex "nan" ;
+         :hasReportDate "2024-05-20"^^xsd:date ;
+         rdfs:comment "Incident INC-010 from incidentes.csv."@en ;
+         rdfs:label "INC-010"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_011
+:INC_011 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_014 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_016 ;
+         :reportedBy :MAN_005 ;
+         :reportedInCountry :France ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-06-01"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000011" ;
+         :hasEventDate "2024-05-28"^^xsd:date ;
+         :hasIncidentDescription "cobas e 801 thyroid-stimulating hormone (TSH) assay reported false positive results (>10 mIU/L) in 12 euthyroid patients due to biotin interference." ;
+         :hasIncidentId "INC-011" ;
+         :hasOutcome "Diagnostic error - false positive TSH results" ;
+         :hasPatientSex "nan" ;
+         :hasReportDate "2024-06-03"^^xsd:date ;
+         rdfs:comment "Incident INC-011 from incidentes.csv."@en ;
+         rdfs:label "INC-011"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_012
+:INC_012 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_015 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_017 ;
+         :reportedBy :MAN_005 ;
+         :reportedInCountry :Spain ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-06-13"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000012" ;
+         :hasEventDate "2024-06-10"^^xsd:date ;
+         :hasIncidentDescription "cobas SARS-CoV-2 assay failed to detect Omicron BA.2.86 subvariant in 7 samples confirmed positive by sequencing. Lot-specific issue." ;
+         :hasIncidentId "INC-012" ;
+         :hasOutcome "Diagnostic error - false negative SARS-CoV-2" ;
+         :hasPatientSex "nan" ;
+         :hasReportDate "2024-06-15"^^xsd:date ;
+         rdfs:comment "Incident INC-012 from incidentes.csv."@en ;
+         rdfs:label "INC-012"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_013
+:INC_013 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_015 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_018 ;
+         :reportedBy :MAN_015 ;
+         :reportedInCountry :Germany ;
+         :hasCorrectiveActionTaken "false"^^xsd:boolean ;
+         :hasDetectionDate "2024-06-29"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000013" ;
+         :hasEventDate "2024-06-25"^^xsd:date ;
+         :hasIncidentDescription "VIDAS HIV DUO Ultra failed to detect HIV-1 group O infection in seroconversion panel. Patient missed early treatment window." ;
+         :hasIncidentId "INC-013" ;
+         :hasOutcome "Diagnostic error - false negative HIV" ;
+         :hasPatientSex "nan" ;
+         :hasReportDate "2024-07-01"^^xsd:date ;
+         rdfs:comment "Incident INC-013 from incidentes.csv."@en ;
+         rdfs:label "INC-013"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_014
+:INC_014 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_014 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_021 ;
+         :reportedBy :MAN_009 ;
+         :reportedInCountry :Netherlands ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-07-15"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000014" ;
+         :hasEventDate "2024-07-10"^^xsd:date ;
+         :hasIncidentDescription "OPTIGA CGM sensor reported glucose 3.8 mmol/L while laboratory reference showed 14.2 mmol/L. Patient delayed insulin administration." ;
+         :hasIncidentId "INC-014" ;
+         :hasOutcome "Patient harm - hyperglycaemic event" ;
+         :hasPatientAge 45 ;
+         :hasPatientSex "Female" ;
+         :hasReportDate "2024-07-18"^^xsd:date ;
+         rdfs:comment "Incident INC-014 from incidentes.csv."@en ;
+         rdfs:label "INC-014"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_015
+:INC_015 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_010 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_024 ;
+         :reportedBy :MAN_002 ;
+         :reportedInCountry :Italy ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-08-04"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000015" ;
+         :hasEventDate "2024-08-04"^^xsd:date ;
+         :hasIncidentDescription "Plum 360 infusion pump delivered 10x heparin dose due to software decimal point error in drug library version 4.2.1." ;
+         :hasIncidentId "INC-015" ;
+         :hasOutcome "Patient harm - drug overdose" ;
+         :hasPatientAge 81 ;
+         :hasPatientSex "Female" ;
+         :hasReportDate "2024-08-05"^^xsd:date ;
+         rdfs:comment "Incident INC-015 from incidentes.csv."@en ;
+         rdfs:label "INC-015"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_016
+:INC_016 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_004 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_001 ;
+         :reportedBy :MAN_001 ;
+         :reportedInCountry :United_Kingdom ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-08-18"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000016" ;
+         :hasEventDate "2024-08-15"^^xsd:date ;
+         :hasIncidentDescription "HeartMate 3 patient developed severe haemolysis (LDH >2000 U/L) associated with outflow graft kinking confirmed by CT." ;
+         :hasIncidentId "INC-016" ;
+         :hasOutcome "Patient harm - haemolytic anaemia" ;
+         :hasPatientAge 52 ;
+         :hasPatientSex "Male" ;
+         :hasReportDate "2024-08-20"^^xsd:date ;
+         rdfs:comment "Incident INC-016 from incidentes.csv."@en ;
+         rdfs:label "INC-016"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_017
+:INC_017 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_007 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_011 ;
+         :reportedBy :MAN_011 ;
+         :reportedInCountry :France ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-08-30"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000017" ;
+         :hasEventDate "2024-08-25"^^xsd:date ;
+         :hasIncidentDescription "Iluvien implant required surgical removal due to device-related endophthalmitis confirmed by vitreous culture." ;
+         :hasIncidentId "INC-017" ;
+         :hasOutcome "Surgical intervention - implant removal" ;
+         :hasPatientAge 54 ;
+         :hasPatientSex "Female" ;
+         :hasReportDate "2024-09-02"^^xsd:date ;
+         rdfs:comment "Incident INC-017 from incidentes.csv."@en ;
+         rdfs:label "INC-017"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_018
+:INC_018 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_018 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_015 ;
+         :reportedBy :MAN_013 ;
+         :reportedInCountry :Germany ;
+         :hasCorrectiveActionTaken "true"^^xsd:boolean ;
+         :hasDetectionDate "2024-09-14"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000018" ;
+         :hasEventDate "2024-09-12"^^xsd:date ;
+         :hasIncidentDescription "5008S hemodialysis machine web interface exposed to hospital internal network. Unauthorised session accessed alarm configuration." ;
+         :hasIncidentId "INC-018" ;
+         :hasOutcome "Cybersecurity incident - unauthorised access" ;
+         :hasPatientSex "nan" ;
+         :hasReportDate "2024-09-15"^^xsd:date ;
+         rdfs:comment "Incident INC-018 from incidentes.csv."@en ;
+         rdfs:label "INC-018"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_019
+:INC_019 rdf:type owl:NamedIndividual ,
+                  :Incident ;
+         :associatedWithRisk :RSK_001 ;
+         :hasIncidentType :NearMissIncident ;
+         :involvesDevice :DEV_023 ;
+         :reportedBy :MAN_008 ;
+         :reportedInCountry :Sweden ;
+         :hasCorrectiveActionTaken "false"^^xsd:boolean ;
+         :hasDetectionDate "2024-09-30"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000019" ;
+         :hasEventDate "2024-09-28"^^xsd:date ;
+         :hasIncidentDescription "Tivoli II cochlear implant failed to respond to initial activation programming. Sound processor replacement resolved the issue." ;
+         :hasIncidentId "INC-019" ;
+         :hasOutcome "Near-miss - device not activated post-surgery" ;
+         :hasPatientAge 71 ;
+         :hasPatientSex "Male" ;
+         :hasReportDate "2024-10-01"^^xsd:date ;
+         rdfs:comment "Incident INC-019 from incidentes.csv."@en ;
+         rdfs:label "INC-019"@en .
+
+
+###  http://example.org/pec2/medical-devices#INC_020
+:INC_020 rdf:type owl:NamedIndividual ,
+                  :SeriousIncident ;
+         :associatedWithRisk :RSK_011 ;
+         :hasIncidentType :SeriousIncident ;
+         :involvesDevice :DEV_008 ;
+         :reportedBy :MAN_003 ;
+         :reportedInCountry :Belgium ;
+         :hasCorrectiveActionTaken "false"^^xsd:boolean ;
+         :hasDetectionDate "2024-10-12"^^xsd:date ;
+         :hasEudamedIncidentRef "EU-INC-2024-000020" ;
+         :hasEventDate "2024-10-10"^^xsd:date ;
+         :hasIncidentDescription "MAGNETOM Vida MRI caused localised skin burn (1st degree) at anterior electrode lead in patient with DBS system not declared prior to scan." ;
+         :hasIncidentId "INC-020" ;
+         :hasOutcome "Patient harm - SAR heating injury" ;
+         :hasPatientAge 38 ;
+         :hasPatientSex "Female" ;
+         :hasReportDate "2024-10-14"^^xsd:date ;
+         rdfs:comment "Incident INC-020 from incidentes.csv."@en ;
+         rdfs:label "INC-020"@en .
+
+
+###  http://example.org/pec2/medical-devices#IVDR
+:IVDR rdf:type owl:NamedIndividual ,
+               :IVDRFramework ;
+      rdfs:comment "IVDR framework."@en ;
+      rdfs:label "IVDR"@en .
+
+
+###  http://example.org/pec2/medical-devices#ImplantableActiveDevice
+:ImplantableActiveDevice rdf:type owl:NamedIndividual ,
+                                  :DeviceType .
+
+
+###  http://example.org/pec2/medical-devices#ImplantableDevice
+:ImplantableDevice rdf:type owl:NamedIndividual ,
+                            :DeviceType .
+
+
+###  http://example.org/pec2/medical-devices#InSituCorrection
+:InSituCorrection rdf:type owl:NamedIndividual ,
+                           :CorrectiveActionType ;
+                  rdfs:comment "CorrectiveActionType value from CSV."@en ;
+                  rdfs:label "InSituCorrection"@en .
+
+
+###  http://example.org/pec2/medical-devices#InVitroDiagnosticDevice
+:InVitroDiagnosticDevice rdf:type owl:NamedIndividual ,
+                                  :DeviceType .
+
+
+###  http://example.org/pec2/medical-devices#InfectionRisk
+:InfectionRisk rdf:type owl:NamedIndividual ,
+                        :RiskType ;
+               rdfs:comment "RiskType value from CSV."@en ;
+               rdfs:label "InfectionRisk"@en .
+
+
+###  http://example.org/pec2/medical-devices#InjuryRisk
+:InjuryRisk rdf:type owl:NamedIndividual ,
+                     :RiskType ;
+            rdfs:comment "RiskType value from CSV."@en ;
+            rdfs:label "InjuryRisk"@en .
+
+
+###  http://example.org/pec2/medical-devices#InterferenceRisk
+:InterferenceRisk rdf:type owl:NamedIndividual ,
+                           :RiskType ;
+                  rdfs:comment "RiskType value from CSV."@en ;
+                  rdfs:label "InterferenceRisk"@en .
+
+
+###  http://example.org/pec2/medical-devices#Ireland
+:Ireland rdf:type owl:NamedIndividual ,
+                  :Country ;
+         rdfs:comment "Country value from CSV."@en ;
+         rdfs:label "Ireland"@en .
+
+
+###  http://example.org/pec2/medical-devices#Italy
+:Italy rdf:type owl:NamedIndividual ,
+                :Country ;
+       rdfs:comment "Country value from CSV."@en ;
+       rdfs:label "Italy"@en .
+
+
+###  http://example.org/pec2/medical-devices#L_kemedelsverket__MPA
+:L_kemedelsverket__MPA rdf:type owl:NamedIndividual ,
+                                :CompetentAuthority ;
+                       rdfs:comment "CompetentAuthority value from CSV."@en ;
+                       rdfs:label "Läkemedelsverket (MPA)"@en .
+
+
+###  http://example.org/pec2/medical-devices#Low
+:Low rdf:type owl:NamedIndividual ,
+              :ProbabilityLevel ;
+     rdfs:comment "ProbabilityLevel value from CSV."@en ;
+     rdfs:label "Low"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_001
+:MAN_001 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :Ireland ;
+         :supervisedBy :Health_Products_Regulatory_Authority__HPRA ;
+         :hasAuthorizationNumber "IE/2017/001234" ;
+         :hasContactEmail "regulatory@medtronic.com" ;
+         :hasEudamedSrn "SRN-IE-MED-0001" ;
+         :hasManufacturerId "MAN-001" ;
+         :hasManufacturerName "Medtronic plc" ;
+         rdfs:comment "Manufacturer Medtronic plc from fabricantes.csv."@en ;
+         rdfs:label "Medtronic plc"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_002
+:MAN_002 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :Germany ;
+         :supervisedBy :Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte__BfArM ;
+         :hasAuthorizationNumber "DE/2017/005678" ;
+         :hasContactEmail "regulatory@abbott.com" ;
+         :hasEudamedSrn "SRN-DE-MED-0002" ;
+         :hasManufacturerId "MAN-002" ;
+         :hasManufacturerName "Abbott Medical Devices" ;
+         rdfs:comment "Manufacturer Abbott Medical Devices from fabricantes.csv."@en ;
+         rdfs:label "Abbott Medical Devices"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_003
+:MAN_003 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :Germany ;
+         :supervisedBy :Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte__BfArM ;
+         :hasAuthorizationNumber "DE/2017/009012" ;
+         :hasContactEmail "regulatory@siemens-healthineers.com" ;
+         :hasEudamedSrn "SRN-DE-MED-0003" ;
+         :hasManufacturerId "MAN-003" ;
+         :hasManufacturerName "Siemens Healthineers AG" ;
+         rdfs:comment "Manufacturer Siemens Healthineers AG from fabricantes.csv."@en ;
+         rdfs:label "Siemens Healthineers AG"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_004
+:MAN_004 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :Netherlands ;
+         :supervisedBy :Rijksinstituut_voor_Volksgezondheid_en_Milieu__RIVM ;
+         :hasAuthorizationNumber "NL/2017/003456" ;
+         :hasContactEmail "regulatory@philips.com" ;
+         :hasEudamedSrn "SRN-NL-MED-0004" ;
+         :hasManufacturerId "MAN-004" ;
+         :hasManufacturerName "Philips Medical Systems" ;
+         rdfs:comment "Manufacturer Philips Medical Systems from fabricantes.csv."@en ;
+         rdfs:label "Philips Medical Systems"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_005
+:MAN_005 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :Germany ;
+         :supervisedBy :Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte__BfArM ;
+         :hasAuthorizationNumber "DE/2017/007890" ;
+         :hasContactEmail "regulatory@roche.com" ;
+         :hasEudamedSrn "SRN-DE-MED-0005" ;
+         :hasManufacturerId "MAN-005" ;
+         :hasManufacturerName "Roche Diagnostics GmbH" ;
+         rdfs:comment "Manufacturer Roche Diagnostics GmbH from fabricantes.csv."@en ;
+         rdfs:label "Roche Diagnostics GmbH"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_006
+:MAN_006 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :Ireland ;
+         :supervisedBy :Health_Products_Regulatory_Authority__HPRA ;
+         :hasAuthorizationNumber "IE/2017/002345" ;
+         :hasContactEmail "regulatory@bsci.com" ;
+         :hasEudamedSrn "SRN-IE-MED-0006" ;
+         :hasManufacturerId "MAN-006" ;
+         :hasManufacturerName "Boston Scientific Corporation" ;
+         rdfs:comment "Manufacturer Boston Scientific Corporation from fabricantes.csv."@en ;
+         rdfs:label "Boston Scientific Corporation"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_007
+:MAN_007 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :Netherlands ;
+         :supervisedBy :Rijksinstituut_voor_Volksgezondheid_en_Milieu__RIVM ;
+         :hasAuthorizationNumber "NL/2017/006789" ;
+         :hasContactEmail "regulatory@stryker.com" ;
+         :hasEudamedSrn "SRN-NL-MED-0007" ;
+         :hasManufacturerId "MAN-007" ;
+         :hasManufacturerName "Stryker Corporation" ;
+         rdfs:comment "Manufacturer Stryker Corporation from fabricantes.csv."@en ;
+         rdfs:label "Stryker Corporation"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_008
+:MAN_008 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :Germany ;
+         :supervisedBy :Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte__BfArM ;
+         :hasAuthorizationNumber "DE/2017/004567" ;
+         :hasContactEmail "regulatory@biotronik.com" ;
+         :hasEudamedSrn "SRN-DE-MED-0008" ;
+         :hasManufacturerId "MAN-008" ;
+         :hasManufacturerName "Biotronik SE & Co. KG" ;
+         rdfs:comment "Manufacturer Biotronik SE & Co. KG from fabricantes.csv."@en ;
+         rdfs:label "Biotronik SE & Co. KG"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_009
+:MAN_009 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :Sweden ;
+         :supervisedBy :L_kemedelsverket__MPA ;
+         :hasAuthorizationNumber "SE/2017/008901" ;
+         :hasContactEmail "regulatory@gehealthcare.com" ;
+         :hasEudamedSrn "SRN-SE-MED-0009" ;
+         :hasManufacturerId "MAN-009" ;
+         :hasManufacturerName "GE HealthCare Technologies" ;
+         rdfs:comment "Manufacturer GE HealthCare Technologies from fabricantes.csv."@en ;
+         rdfs:label "GE HealthCare Technologies"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_010
+:MAN_010 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :Switzerland ;
+         :supervisedBy :Swissmedic ;
+         :hasAuthorizationNumber "CH/2017/001122" ;
+         :hasContactEmail "regulatory@zimmerbiomet.com" ;
+         :hasEudamedSrn "SRN-CH-MED-0010" ;
+         :hasManufacturerId "MAN-010" ;
+         :hasManufacturerName "Zimmer Biomet Holdings" ;
+         rdfs:comment "Manufacturer Zimmer Biomet Holdings from fabricantes.csv."@en ;
+         rdfs:label "Zimmer Biomet Holdings"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_011
+:MAN_011 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :United_Kingdom ;
+         :supervisedBy :Medicines_and_Healthcare_products_Regulatory_Agency__MHRA ;
+         :hasAuthorizationNumber "UK/2017/003344" ;
+         :hasContactEmail "regulatory@livanova.com" ;
+         :hasEudamedSrn "SRN-UK-MED-0011" ;
+         :hasManufacturerId "MAN-011" ;
+         :hasManufacturerName "LivaNova PLC" ;
+         rdfs:comment "Manufacturer LivaNova PLC from fabricantes.csv."@en ;
+         rdfs:label "LivaNova PLC"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_012
+:MAN_012 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :Germany ;
+         :supervisedBy :Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte__BfArM ;
+         :hasAuthorizationNumber "DE/2017/005566" ;
+         :hasContactEmail "regulatory@draeger.com" ;
+         :hasEudamedSrn "SRN-DE-MED-0012" ;
+         :hasManufacturerId "MAN-012" ;
+         :hasManufacturerName "Drägerwerk AG & Co. KGaA" ;
+         rdfs:comment "Manufacturer Drägerwerk AG & Co. KGaA from fabricantes.csv."@en ;
+         rdfs:label "Drägerwerk AG & Co. KGaA"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_013
+:MAN_013 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :France ;
+         :supervisedBy :Agence_nationale_de_s_curit__du_m_dicament__ANSM ;
+         :hasAuthorizationNumber "FR/2017/007788" ;
+         :hasContactEmail "regulatory@nipro.com" ;
+         :hasEudamedSrn "SRN-FR-MED-0013" ;
+         :hasManufacturerId "MAN-013" ;
+         :hasManufacturerName "Nipro Corporation" ;
+         rdfs:comment "Manufacturer Nipro Corporation from fabricantes.csv."@en ;
+         rdfs:label "Nipro Corporation"@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_014
+:MAN_014 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :Belgium ;
+         :supervisedBy :Agence_f_d_rale_des_m_dicaments_et_des_produits_de_sant___AFMPS ;
+         :hasAuthorizationNumber "BE/2017/009900" ;
+         :hasContactEmail "regulatory@hologic.com" ;
+         :hasEudamedSrn "SRN-BE-MED-0014" ;
+         :hasManufacturerId "MAN-014" ;
+         :hasManufacturerName "Hologic Inc." ;
+         rdfs:comment "Manufacturer Hologic Inc. from fabricantes.csv."@en ;
+         rdfs:label "Hologic Inc."@en .
+
+
+###  http://example.org/pec2/medical-devices#MAN_015
+:MAN_015 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :locatedIn :France ;
+         :supervisedBy :Agence_nationale_de_s_curit__du_m_dicament__ANSM ;
+         :hasAuthorizationNumber "FR/2017/002211" ;
+         :hasContactEmail "regulatory@biomerieux.com" ;
+         :hasEudamedSrn "SRN-FR-MED-0015" ;
+         :hasManufacturerId "MAN-015" ;
+         :hasManufacturerName "bioMérieux SA" ;
+         rdfs:comment "Manufacturer bioMérieux SA from fabricantes.csv."@en ;
+         rdfs:label "bioMérieux SA"@en .
+
+
+###  http://example.org/pec2/medical-devices#MDR
+:MDR rdf:type owl:NamedIndividual ,
+              :MDRFramework ;
+     rdfs:comment "MDR framework."@en ;
+     rdfs:label "MDR"@en .
+
+
+###  http://example.org/pec2/medical-devices#MalfunctionRisk
+:MalfunctionRisk rdf:type owl:NamedIndividual ,
+                          :RiskType ;
+                 rdfs:comment "RiskType value from CSV."@en ;
+                 rdfs:label "MalfunctionRisk"@en .
+
+
+###  http://example.org/pec2/medical-devices#MaterialRisk
+:MaterialRisk rdf:type owl:NamedIndividual ,
+                       :RiskType ;
+              rdfs:comment "RiskType value from CSV."@en ;
+              rdfs:label "MaterialRisk"@en .
+
+
+###  http://example.org/pec2/medical-devices#MedicalDevice
+:MedicalDevice rdf:type owl:NamedIndividual .
+
+
+###  http://example.org/pec2/medical-devices#Medicines_and_Healthcare_products_Regulatory_Agency__MHRA
+:Medicines_and_Healthcare_products_Regulatory_Agency__MHRA rdf:type owl:NamedIndividual ,
+                                                                    :CompetentAuthority ;
+                                                           rdfs:comment "CompetentAuthority value from CSV."@en ;
+                                                           rdfs:label "Medicines and Healthcare products Regulatory Agency (MHRA)"@en .
+
+
+###  http://example.org/pec2/medical-devices#Medium
+:Medium rdf:type owl:NamedIndividual ,
+                 :ProbabilityLevel ;
+        rdfs:comment "ProbabilityLevel value from CSV."@en ;
+        rdfs:label "Medium"@en .
+
+
+###  http://example.org/pec2/medical-devices#Moderate
+:Moderate rdf:type owl:NamedIndividual ,
+                   :SeverityLevel ;
+          rdfs:comment "SeverityLevel value from CSV."@en ;
+          rdfs:label "Moderate"@en .
+
+
+###  http://example.org/pec2/medical-devices#NearMissIncident
+:NearMissIncident rdf:type owl:NamedIndividual ,
+                           :IncidentType ;
+                  rdfs:comment "IncidentType value from CSV."@en ;
+                  rdfs:label "NearMissIncident"@en .
+
+
+###  http://example.org/pec2/medical-devices#Netherlands
+:Netherlands rdf:type owl:NamedIndividual ,
+                      :Country ;
+             rdfs:comment "Country value from CSV."@en ;
+             rdfs:label "Netherlands"@en .
+
+
+###  http://example.org/pec2/medical-devices#Open
+:Open rdf:type owl:NamedIndividual ,
+               :ActionStatus ;
+      rdfs:comment "ActionStatus value from CSV."@en ;
+      rdfs:label "Open"@en .
+
+
+###  http://example.org/pec2/medical-devices#Patient_Harm
+:Patient_Harm rdf:type owl:NamedIndividual ,
+                       :RiskCategory ;
+              rdfs:comment "RiskCategory value from CSV."@en ;
+              rdfs:label "Patient Harm"@en .
+
+
+###  http://example.org/pec2/medical-devices#Poland
+:Poland rdf:type owl:NamedIndividual ,
+                 :Country ;
+        rdfs:comment "Country value from CSV."@en ;
+        rdfs:label "Poland"@en .
+
+
+###  http://example.org/pec2/medical-devices#Product_Quality
+:Product_Quality rdf:type owl:NamedIndividual ,
+                          :RiskCategory ;
+                 rdfs:comment "RiskCategory value from CSV."@en ;
+                 rdfs:label "Product Quality"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_001
+:RSK_001 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ActiveDevice ;
+         :hasProbability :Low ;
+         :hasRiskCategory :Device_Failure ;
+         :hasRiskType :MalfunctionRisk ;
+         :hasSeverity :Critical ;
+         :hasImdrfCode "A0101" ;
+         :hasRiskDescription "Complete loss of electrical function leading to device shutdown" ;
+         :hasRiskId "RSK-001" ;
+         :hasRiskName "Device failure - electrical" ;
+         rdfs:comment "Risk Device failure - electrical from riesgos.csv."@en ;
+         rdfs:label "Device failure - electrical"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_002
+:RSK_002 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ImplantableDevice ;
+         :hasProbability :Medium ;
+         :hasRiskCategory :Device_Failure ;
+         :hasRiskType :MalfunctionRisk ;
+         :hasSeverity :Critical ;
+         :hasImdrfCode "A0102" ;
+         :hasRiskDescription "Structural failure of mechanical components under physiological load" ;
+         :hasRiskId "RSK-002" ;
+         :hasRiskName "Device failure - mechanical" ;
+         rdfs:comment "Risk Device failure - mechanical from riesgos.csv."@en ;
+         rdfs:label "Device failure - mechanical"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_003
+:RSK_003 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ImplantableActiveDevice ;
+         :hasProbability :Low ;
+         :hasRiskCategory :Patient_Harm ;
+         :hasRiskType :InjuryRisk ;
+         :hasSeverity :Critical ;
+         :hasImdrfCode "A0201" ;
+         :hasRiskDescription "Thrombus formation on device surface causing embolic events" ;
+         :hasRiskId "RSK-003" ;
+         :hasRiskName "Thrombosis - device-related" ;
+         rdfs:comment "Risk Thrombosis - device-related from riesgos.csv."@en ;
+         rdfs:label "Thrombosis - device-related"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_004
+:RSK_004 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ActiveImplant ;
+         :hasProbability :Low ;
+         :hasRiskCategory :Patient_Harm ;
+         :hasRiskType :InjuryRisk ;
+         :hasSeverity :Serious ;
+         :hasImdrfCode "A0202" ;
+         :hasRiskDescription "Mechanical destruction of red blood cells by pump mechanism" ;
+         :hasRiskId "RSK-004" ;
+         :hasRiskName "Hemolysis - pump-induced" ;
+         rdfs:comment "Risk Hemolysis - pump-induced from riesgos.csv."@en ;
+         rdfs:label "Hemolysis - pump-induced"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_005
+:RSK_005 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ImplantableDevice ;
+         :hasProbability :Low ;
+         :hasRiskCategory :Device_Performance ;
+         :hasRiskType :MalfunctionRisk ;
+         :hasSeverity :Serious ;
+         :hasImdrfCode "A0301" ;
+         :hasRiskDescription "Unintended displacement of implant from intended anatomical position" ;
+         :hasRiskId "RSK-005" ;
+         :hasRiskName "Device migration - implant" ;
+         rdfs:comment "Risk Device migration - implant from riesgos.csv."@en ;
+         rdfs:label "Device migration - implant"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_006
+:RSK_006 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ActiveImplant ;
+         :hasProbability :Medium ;
+         :hasRiskCategory :Device_Performance ;
+         :hasRiskType :MalfunctionRisk ;
+         :hasSeverity :Serious ;
+         :hasImdrfCode "A0302" ;
+         :hasRiskDescription "Cardiac lead displacement requiring repositioning or replacement" ;
+         :hasRiskId "RSK-006" ;
+         :hasRiskName "Lead dislodgement" ;
+         rdfs:comment "Risk Lead dislodgement from riesgos.csv."@en ;
+         rdfs:label "Lead dislodgement"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_007
+:RSK_007 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ImplantableDevice ;
+         :hasProbability :Medium ;
+         :hasRiskCategory :Patient_Harm ;
+         :hasRiskType :InfectionRisk ;
+         :hasSeverity :Serious ;
+         :hasImdrfCode "A0401" ;
+         :hasRiskDescription "Device-related infection at implantation site or systemic sepsis" ;
+         :hasRiskId "RSK-007" ;
+         :hasRiskName "Infection - device-related" ;
+         rdfs:comment "Risk Infection - device-related from riesgos.csv."@en ;
+         rdfs:label "Infection - device-related"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_008
+:RSK_008 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ImplantableDevice ;
+         :hasProbability :High ;
+         :hasRiskCategory :Patient_Harm ;
+         :hasRiskType :InfectionRisk ;
+         :hasSeverity :Moderate ;
+         :hasImdrfCode "A0402" ;
+         :hasRiskDescription "Bacterial biofilm accumulation on implant surface resistant to antibiotics" ;
+         :hasRiskId "RSK-008" ;
+         :hasRiskName "Biofilm formation" ;
+         rdfs:comment "Risk Biofilm formation from riesgos.csv."@en ;
+         rdfs:label "Biofilm formation"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_009
+:RSK_009 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ActiveImplant ;
+         :hasProbability :Low ;
+         :hasRiskCategory :Device_Failure ;
+         :hasRiskType :MalfunctionRisk ;
+         :hasSeverity :Critical ;
+         :hasImdrfCode "A0501" ;
+         :hasRiskDescription "Battery end-of-life earlier than specified, risking therapy interruption" ;
+         :hasRiskId "RSK-009" ;
+         :hasRiskName "Battery depletion - premature" ;
+         rdfs:comment "Risk Battery depletion - premature from riesgos.csv."@en ;
+         rdfs:label "Battery depletion - premature"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_010
+:RSK_010 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ActiveDevice ;
+         :hasProbability :Low ;
+         :hasRiskCategory :Device_Failure ;
+         :hasRiskType :SoftwareRisk ;
+         :hasSeverity :Critical ;
+         :hasImdrfCode "A0502" ;
+         :hasRiskDescription "Software bug causing incorrect dosing, alarming, or therapy delivery" ;
+         :hasRiskId "RSK-010" ;
+         :hasRiskName "Software malfunction" ;
+         rdfs:comment "Risk Software malfunction from riesgos.csv."@en ;
+         rdfs:label "Software malfunction"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_011
+:RSK_011 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ActiveDevice ;
+         :hasProbability :Low ;
+         :hasRiskCategory :Patient_Harm ;
+         :hasRiskType :RadiationRisk ;
+         :hasSeverity :Critical ;
+         :hasImdrfCode "A0601" ;
+         :hasRiskDescription "Unintended ionising radiation exposure exceeding therapeutic dose" ;
+         :hasRiskId "RSK-011" ;
+         :hasRiskName "Radiation overdose" ;
+         rdfs:comment "Risk Radiation overdose from riesgos.csv."@en ;
+         rdfs:label "Radiation overdose"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_012
+:RSK_012 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ImplantableDevice ;
+         :hasProbability :High ;
+         :hasRiskCategory :Device_Performance ;
+         :hasRiskType :InterferenceRisk ;
+         :hasSeverity :Moderate ;
+         :hasImdrfCode "A0701" ;
+         :hasRiskDescription "Metallic implant causing MRI image artifacts compromising diagnostics" ;
+         :hasRiskId "RSK-012" ;
+         :hasRiskName "Metallic artifact - MRI" ;
+         rdfs:comment "Risk Metallic artifact - MRI from riesgos.csv."@en ;
+         rdfs:label "Metallic artifact - MRI"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_013
+:RSK_013 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ActiveImplant ;
+         :hasProbability :Low ;
+         :hasRiskCategory :Device_Performance ;
+         :hasRiskType :InterferenceRisk ;
+         :hasSeverity :Serious ;
+         :hasImdrfCode "A0702" ;
+         :hasRiskDescription "External EMI affecting pacemaker/ICD sensing and pacing functions" ;
+         :hasRiskId "RSK-013" ;
+         :hasRiskName "Electromagnetic interference" ;
+         rdfs:comment "Risk Electromagnetic interference from riesgos.csv."@en ;
+         rdfs:label "Electromagnetic interference"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_014
+:RSK_014 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :InVitroDiagnosticDevice ;
+         :hasProbability :Medium ;
+         :hasRiskCategory :Diagnostic_Error ;
+         :hasRiskType :DiagnosticRisk ;
+         :hasSeverity :Serious ;
+         :hasImdrfCode "B0101" ;
+         :hasRiskDescription "IVD test returns positive result in absence of target condition" ;
+         :hasRiskId "RSK-014" ;
+         :hasRiskName "False positive result" ;
+         rdfs:comment "Risk False positive result from riesgos.csv."@en ;
+         rdfs:label "False positive result"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_015
+:RSK_015 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :InVitroDiagnosticDevice ;
+         :hasProbability :Low ;
+         :hasRiskCategory :Diagnostic_Error ;
+         :hasRiskType :DiagnosticRisk ;
+         :hasSeverity :Critical ;
+         :hasImdrfCode "B0102" ;
+         :hasRiskDescription "IVD test fails to detect target condition in affected individual" ;
+         :hasRiskId "RSK-015" ;
+         :hasRiskName "False negative result" ;
+         rdfs:comment "Risk False negative result from riesgos.csv."@en ;
+         rdfs:label "False negative result"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_016
+:RSK_016 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :InVitroDiagnosticDevice ;
+         :hasProbability :Medium ;
+         :hasRiskCategory :Diagnostic_Error ;
+         :hasRiskType :DiagnosticRisk ;
+         :hasSeverity :Serious ;
+         :hasImdrfCode "B0201" ;
+         :hasRiskDescription "Reagent reacts with non-target analyte producing incorrect result" ;
+         :hasRiskId "RSK-016" ;
+         :hasRiskName "Cross-reactivity" ;
+         rdfs:comment "Risk Cross-reactivity from riesgos.csv."@en ;
+         rdfs:label "Cross-reactivity"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_017
+:RSK_017 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :InVitroDiagnosticDevice ;
+         :hasProbability :Low ;
+         :hasRiskCategory :Product_Quality ;
+         :hasRiskType :ContaminationRisk ;
+         :hasSeverity :Critical ;
+         :hasImdrfCode "B0301" ;
+         :hasRiskDescription "Reagent lot contamination leading to systematic diagnostic errors" ;
+         :hasRiskId "RSK-017" ;
+         :hasRiskName "Contamination - reagent" ;
+         rdfs:comment "Risk Contamination - reagent from riesgos.csv."@en ;
+         rdfs:label "Contamination - reagent"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_018
+:RSK_018 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ActiveDevice ;
+         :hasProbability :Low ;
+         :hasRiskCategory :Device_Safety ;
+         :hasRiskType :CybersecurityRisk ;
+         :hasSeverity :Critical ;
+         :hasImdrfCode "B0401" ;
+         :hasRiskDescription "Exploitable software vulnerability enabling unauthorized device access" ;
+         :hasRiskId "RSK-018" ;
+         :hasRiskName "Cybersecurity vulnerability" ;
+         rdfs:comment "Risk Cybersecurity vulnerability from riesgos.csv."@en ;
+         rdfs:label "Cybersecurity vulnerability"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_019
+:RSK_019 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ImplantableDevice ;
+         :hasProbability :Medium ;
+         :hasRiskCategory :Patient_Harm ;
+         :hasRiskType :MaterialRisk ;
+         :hasSeverity :Serious ;
+         :hasImdrfCode "C0101" ;
+         :hasRiskDescription "Particulate debris from bearing surfaces causing adverse tissue reaction" ;
+         :hasRiskId "RSK-019" ;
+         :hasRiskName "Wear debris - joint implant" ;
+         rdfs:comment "Risk Wear debris - joint implant from riesgos.csv."@en ;
+         rdfs:label "Wear debris - joint implant"@en .
+
+
+###  http://example.org/pec2/medical-devices#RSK_020
+:RSK_020 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :affectsDeviceType :ImplantableDevice ;
+         :hasProbability :Low ;
+         :hasRiskCategory :Patient_Harm ;
+         :hasRiskType :MaterialRisk ;
+         :hasSeverity :Serious ;
+         :hasImdrfCode "C0201" ;
+         :hasRiskDescription "Metallic ion release from corrosion causing local or systemic toxicity" ;
+         :hasRiskId "RSK-020" ;
+         :hasRiskName "Corrosion - metallic implant" ;
+         rdfs:comment "Risk Corrosion - metallic implant from riesgos.csv."@en ;
+         rdfs:label "Corrosion - metallic implant"@en .
+
+
+###  http://example.org/pec2/medical-devices#RadiationRisk
+:RadiationRisk rdf:type owl:NamedIndividual ,
+                        :RiskType ;
+               rdfs:comment "RiskType value from CSV."@en ;
+               rdfs:label "RadiationRisk"@en .
+
+
+###  http://example.org/pec2/medical-devices#Recall
+:Recall rdf:type owl:NamedIndividual ,
+                 :CorrectiveActionType ;
+        rdfs:comment "CorrectiveActionType value from CSV."@en ;
+        rdfs:label "Recall"@en .
+
+
+###  http://example.org/pec2/medical-devices#Rijksinstituut_voor_Volksgezondheid_en_Milieu__RIVM
+:Rijksinstituut_voor_Volksgezondheid_en_Milieu__RIVM rdf:type owl:NamedIndividual ,
+                                                              :CompetentAuthority ;
+                                                     rdfs:comment "CompetentAuthority value from CSV."@en ;
+                                                     rdfs:label "Rijksinstituut voor Volksgezondheid en Milieu (RIVM)"@en .
+
+
+###  http://example.org/pec2/medical-devices#SafetyAlert
+:SafetyAlert rdf:type owl:NamedIndividual ,
+                      :CorrectiveActionType ;
+             rdfs:comment "CorrectiveActionType value from CSV."@en ;
+             rdfs:label "SafetyAlert"@en .
+
+
+###  http://example.org/pec2/medical-devices#SelfTestDevice
+:SelfTestDevice rdf:type owl:NamedIndividual ,
+                         :DeviceType ;
+                rdfs:comment "DeviceType value from CSV."@en ;
+                rdfs:label "SelfTestDevice"@en .
+
+
+###  http://example.org/pec2/medical-devices#Serious
+:Serious rdf:type owl:NamedIndividual ,
+                  :SeverityLevel ;
+         rdfs:comment "SeverityLevel value from CSV."@en ;
+         rdfs:label "Serious"@en .
+
+
+###  http://example.org/pec2/medical-devices#SeriousIncident
+:SeriousIncident rdf:type owl:NamedIndividual ,
+                          :IncidentType .
+
+
+###  http://example.org/pec2/medical-devices#SingleUseDevice
+:SingleUseDevice rdf:type owl:NamedIndividual ,
+                          :DeviceType ;
+                 rdfs:comment "DeviceType value from CSV."@en ;
+                 rdfs:label "SingleUseDevice"@en .
+
+
+###  http://example.org/pec2/medical-devices#SoftwareRisk
+:SoftwareRisk rdf:type owl:NamedIndividual ,
+                       :RiskType ;
+              rdfs:comment "RiskType value from CSV."@en ;
+              rdfs:label "SoftwareRisk"@en .
+
+
+###  http://example.org/pec2/medical-devices#Spain
+:Spain rdf:type owl:NamedIndividual ,
+                :Country ;
+       rdfs:comment "Country value from CSV."@en ;
+       rdfs:label "Spain"@en .
+
+
+###  http://example.org/pec2/medical-devices#Sweden
+:Sweden rdf:type owl:NamedIndividual ,
+                 :Country ;
+        rdfs:comment "Country value from CSV."@en ;
+        rdfs:label "Sweden"@en .
+
+
+###  http://example.org/pec2/medical-devices#Swissmedic
+:Swissmedic rdf:type owl:NamedIndividual ,
+                     :CompetentAuthority ;
+            rdfs:comment "CompetentAuthority value from CSV."@en ;
+            rdfs:label "Swissmedic"@en .
+
+
+###  http://example.org/pec2/medical-devices#Switzerland
+:Switzerland rdf:type owl:NamedIndividual ,
+                      :Country ;
+             rdfs:comment "Country value from CSV."@en ;
+             rdfs:label "Switzerland"@en .
+
+
+###  http://example.org/pec2/medical-devices#United_Kingdom
+:United_Kingdom rdf:type owl:NamedIndividual ,
+                         :Country ;
+                rdfs:comment "Country value from CSV."@en ;
+                rdfs:label "United Kingdom"@en .
+
+
+###  http://example.org/pec2/medical-devices#UserNotice
+:UserNotice rdf:type owl:NamedIndividual ,
+                     :CorrectiveActionType ;
+            rdfs:comment "CorrectiveActionType value from CSV."@en ;
+            rdfs:label "UserNotice"@en .
+
+
+###  urn:swrl:var#a
+<urn:swrl:var#a> rdf:type owl:NamedIndividual .
+
+
+###  urn:swrl:var#d
+<urn:swrl:var#d> rdf:type owl:NamedIndividual .
+
+
+###  urn:swrl:var#i
+<urn:swrl:var#i> rdf:type owl:NamedIndividual .
+
+
+#################################################################
+#    Annotations
+#################################################################
+
+:ActiveDevice rdfs:comment "Device depending on a source of energy."@en ,
+                           "DeviceType value from CSV."@en ;
+              rdfs:label "Active Device"@en ,
+                         "ActiveDevice"@en .
+
+
+:ActiveImplant rdfs:comment "Active implantable device."@en ,
+                            "DeviceType value from CSV."@en ;
+               rdfs:label "Active Implant"@en ,
+                          "ActiveImplant"@en .
+
+
+:ClassA rdfs:comment "IVDR Class A."@en ;
+        rdfs:label "Class A"@en .
+
+
+:ClassB rdfs:comment "IVDR Class B."@en ;
+        rdfs:label "Class B"@en .
+
+
+:ClassC rdfs:comment "IVDR Class C."@en ;
+        rdfs:label "Class C"@en .
+
+
+:ClassD rdfs:comment "IVDR Class D."@en ;
+        rdfs:label "Class D"@en .
+
+
+:ClassI rdfs:comment "MDR Class I."@en ;
+        rdfs:label "Class I"@en .
+
+
+:ClassIII rdfs:comment "MDR Class III."@en ;
+          rdfs:label "Class III"@en .
+
+
+:ClassIIa rdfs:comment "MDR Class IIa."@en ;
+          rdfs:label "Class IIa"@en .
+
+
+:ClassIIb rdfs:comment "MDR Class IIb."@en ;
+          rdfs:label "Class IIb"@en .
+
+
+:ImplantableActiveDevice rdfs:comment "Device that is implantable and active."@en ,
+                                      "DeviceType value from CSV."@en ;
+                         rdfs:label "Implantable Active Device"@en ,
+                                    "ImplantableActiveDevice"@en .
+
+
+:ImplantableDevice rdfs:comment "Device intended to be implanted."@en ,
+                                "DeviceType value from CSV."@en ;
+                   rdfs:label "Implantable Device"@en ,
+                              "ImplantableDevice"@en .
+
+
+:InVitroDiagnosticDevice rdfs:comment "Device for in vitro diagnosis."@en ,
+                                      "DeviceType value from CSV."@en ;
+                         rdfs:label "In Vitro Diagnostic Device"@en ,
+                                    "InVitroDiagnosticDevice"@en .
+
+
+:MedicalDevice rdfs:comment "Medical device regulated under MDR or IVDR."@en ;
+               rdfs:label "Medical Device"@en .
+
+
+:SeriousIncident rdfs:comment "IncidentType value from CSV."@en ,
+                              "Serious reported incident."@en ;
+                 rdfs:label "Serious Incident"@en ,
+                            "SeriousIncident"@en .
+
+
+#################################################################
+#    Rules
+#################################################################
+
+[ rdfs:comment "Classifies ClassIII devices as high-risk."@en ;
+  rdfs:label "RuleHighRiskClassIII"@en ;
+  rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+  <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                          rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                      <http://www.w3.org/2003/11/swrl#classPredicate> :MedicalDevice ;
+                                                      <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#d>
+                                                    ] ;
+                                          rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                     rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                 <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasRiskClass ;
+                                                                 <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#d> ;
+                                                                 <http://www.w3.org/2003/11/swrl#argument2> :ClassIII
+                                                               ] ;
+                                                     rdf:rest rdf:nil
+                                                   ]
+                                        ] ;
+  <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                          rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                      <http://www.w3.org/2003/11/swrl#classPredicate> :HighRiskDevice ;
+                                                      <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#d>
+                                                    ] ;
+                                          rdf:rest rdf:nil
+                                        ]
+] .
+
+[ rdfs:comment "Classifies incidents with FSCA as managed."@en ;
+   rdfs:label "RuleManagedIncidentByFSCA"@en ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Incident ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> :FieldSafetyCorrectiveAction ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#a>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :correctsIncident ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#a> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#i>
+                                                                           ] ;
+                                                                 rdf:rest rdf:nil
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :ManagedIncident ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "Classifies devices with incidents as risky."@en ;
+   rdfs:label "RuleRiskyDeviceByIncident"@en ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :MedicalDevice ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#d>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> :Incident ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :involvesDevice ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#d>
+                                                                           ] ;
+                                                                 rdf:rest rdf:nil
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :RiskyDevice ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#d>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/
